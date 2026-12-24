@@ -10,9 +10,17 @@ A balanced colouring of a complete graph gives each vertex the same degree in ea
 
 The [supplement on Latin squares](supplements/latin) proves four additional negative cases with complete Lean proofs, namely K₂,₅, K₃,₃, K₄,₄ and K₂,₉. This settles the remaining square bicliques. Among Kₐ,ₐ with a ≥ 1, exactly K₁,₁ and K₂,₂ have the property.
 
-The combined results leave only **K₂,₄, K₃,₄ and K₄,₅** outside the classification of bicliques given here. The original characterization for all graphs remains open.
+The second supplement also excludes **K₄,₅**. The combined results leave only **K₂,₄ and K₃,₄** outside the classification of bicliques given here. The original characterization for all graphs remains open.
 
 [Supplement PDF](supplements/latin/paper.pdf) · [Theorem statements](supplements/latin/formal/Bicliques.lean) · [Reproduction guide](supplements/latin/README.md#reproducing-the-checks)
+
+### Avoiding rainbow K₄,₅ and counting rainbow K₃,₄
+
+The [second supplement](supplements/multiplicity) proves that for n ≥ 1,601 a balanced 20-colouring of Kₙ with no rainbow K₄,₅ exists exactly when n ≡ 1 modulo 40. The proof uses a table constructed over the field of seven elements and verifies which repairs can share vertices. Every biclique with both sides of size at least four now has a negative answer.
+
+For K₃,₄ the same supplement gives balanced colourings at every admissible order with O(n⁶) rainbow copies. Its exact formula counts unlabelled copies. Near the specified Latin square the exponent is optimal. The existence question for a single copy in unrestricted colourings remains open.
+
+[Paper](supplements/multiplicity/paper.pdf) · [Lean bound for labelled injections](supplements/multiplicity/formal/Multiplicity.lean) · [Checks and scope](supplements/multiplicity/README.md#verification-guide)
 
 ## Main article
 
@@ -27,7 +35,7 @@ For the following bicliques there are arbitrarily large balanced colourings **av
 
 The proofs include the previously known instances specified in the introduction. For **each** excluded pair, the paper gives examples at every sufficiently large admissible order. An order n = md + 1 is admissible if d is a positive integer and nd is even.
 
-Stars, K₂,₂ and K₂,₃ have the property. The supplement covers four of the seven pairs left by the main article. For K₂,₉ the supplement includes every sufficiently large admissible order. For the other three it gives unbounded progressions of orders.
+Stars, K₂,₂ and K₂,₃ have the property. The two supplements cover five of the seven pairs left by the main article. For K₂,₉ and K₄,₅ they include every sufficiently large admissible order. For the other three they give unbounded progressions of orders.
 
 For the octahedron K₂,₂,₂ we prove in Lean that for n ≥ 1705 a balanced 12-colouring avoiding a rainbow copy exists exactly when n ≡ 1 modulo 24. This completes the equal tripartite family Kₐ,ₐ,ₐ using the earlier results cited in the paper. Only the triangle has the property.
 
@@ -63,7 +71,7 @@ WIDE_JOBS=4 bash checks/wide.sh
 
 This checks 26 unequal pairs with smaller side at least six. It validates the starters, tests controls, runs all slices and checks the combined coverage against a calculation by Burnside's lemma. The 870,080,926 affine orbits are counted without ties, whereas largest-gap normalization may test more than one representative per orbit.
 
-There is also a slower independent implementation. It chooses the least representative under the full affine action, verifies the orbit counts and works with the equations in a different elimination order. Running it without arguments covers every pair. To select a single case pass the two side sizes as arguments, for example `8 12`. This extra replay is outside the workflow.
+There is also a slower independent implementation. It chooses the least representative under the full affine action, verifies the orbit counts and works with the equations in a different elimination order. Running it without arguments covers every pair. To select a single case pass the two side sizes as arguments, for example `8 12`. This extra replay is outside the workflow. A full local run on 24 December 2026 agreed with the 26 orbit counts and checked all 870,080,926 representatives.
 
 ```bash
 c++ -O3 -std=c++20 checks/wide_alt.cpp -o /tmp/bicliques-alt

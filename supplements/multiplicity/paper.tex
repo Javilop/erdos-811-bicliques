@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Avoiding rainbow K(4,5) and counting rainbow K(3,4)},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-811-bicliques}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 811\quad / \quad RAMSEY THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Two small rainbow bicliques}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo/tree/main/supplements/multiplicity}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{array}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\rb}{\mathrm{rb}}
+\newcommand{\sixa}{\texttt{6l5uar}}
+\newcommand{\noind}{\noindent}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hsec}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\newcommand{\T}{L}
+\newcommand{\al}{\mathcal A}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\spt}{\mathcal S}
+\newcommand{\need}{\mathbb N}
+\begin{document}
+
+{\noindent\LARGE\bfseries\color{ink}Avoiding rainbow $K_{4,5}$ and counting rainbow $K_{3,4}$\par}
+\smallskip
+{\noindent\large\color{teal}Two small bicliques in Erd\H{o}s problem \#811\par}
+\medskip
+{\noindent Javi Lopez\hfill 24 December 2026\par}
+\medskip\hrule
+\begin{abstract}
+We settle the $K_{4,5}$ case of Erd\H{o}s problem \#811 in the
+negative. For every even $d\ge80$ a balanced $20$-colouring of
+$K_{20d+1}$ can avoid rainbow $K_{4,5}$. We use three copies of
+the polygonal one-factorization on eight points, sharing two
+points, with a product rule between copies. A finite check specifies
+exactly which changes may be used together to balance the degrees.
+
+For $K_{3,4}$ we construct balanced $12$-colourings of $K_{12d+1}$
+with $(545/4)d^6-(415/8)d^5+(15/4)d^4$ unlabelled rainbow copies.
+The power of $d$ is optimal near the Latin square used here.
+Under a density hypothesis on large subsets we obtain at least
+$(110-o(1))d^6$ copies and a stability statement.
+Both proofs use finite computations.
+\end{abstract}
+
+\section{Results}
+
+Erd\H{o}s problem \#811 asks which graphs with $m$ edges occur as
+rainbow subgraphs in all sufficiently large complete graphs with a
+balanced $m$-colouring \cite{ET,Bloom}. Each vertex must see every
+colour the same number $d$ of times. Thus $n=md+1$, and $d$ must
+be even when $m$ is even, by the degree sum in one colour.
+
+\begin{theorem}\label{avoid}
+For $n\ge1601$ there is a balanced $20$-colouring of $K_n$
+with no rainbow $K_{4,5}$ if and only if $n\equiv1\pmod{40}$.
+\end{theorem}
+
+This settles one of the pairs in the biclique question of
+\sixa~\cite{II}. Together with the results and references in
+\cite{Main,Latin}, it leaves just $K_{2,4}$ and $K_{3,4}$
+undecided here among complete bipartite graphs with both sides
+nonempty. In particular every biclique with both sides of size
+at least four fails the property.
+
+For $K_{3,4}$ let $R$ be the number of pairs of disjoint sets $(A,B)$
+of sizes three and four with all twelve colours across them. There
+is no restriction on the edges within $A$ or $B$. Each copy gives
+$3!\,4!=144$ labelled injections. All limits below are as the even
+degree $d$ tends to infinity.
+
+\begin{theorem}\label{up}
+For every positive even $d$ there is a balanced colouring of
+$K_{12d+1}$ with
+\[
+ R= \frac{545}{4}d^6-\frac{415}{8}d^5+\frac{15}{4}d^4.
+\]
+Every rainbow $K_{3,4}$ in this colouring meets either a distinguished
+vertex or one of $11d/2$ pairwise disjoint ordinary edges.
+\end{theorem}
+
+Write $\al=\{0,1,\dots,9,\mathtt a,\mathtt b\}$ for the colours,
+identified in this order with the integers from $0$ to $11$. The
+following symmetric Latin square $L$ uses colour $3$ on its diagonal.
+Read down the left column and then down the right.
+\[
+\begin{array}{c@{\qquad}c}
+\mathtt{302417ab5986} & \mathtt{a6b105379842}\\
+\mathtt{0318526ab479} & \mathtt{ba4621738095}\\
+\mathtt{213096b4a758} & \mathtt{5ba240983617}\\
+\mathtt{4803791625ba} & \mathtt{9475ab806321}\\
+\mathtt{159738024a6b} & \mathtt{875b6a491230}\\
+\mathtt{726983510ba4} & \mathtt{698ab4257103}
+\end{array}
+\]
+
+\begin{theorem}\label{lo}
+Fix $0<\rho\le1$ and put $\beta=\rho^5/10^6$.
+Suppose the balanced colouring contains twelve disjoint sets $V_i$,
+indexed by $\al$, with
+\begin{equation}\label{deficits}
+ \sum_{i\in\al}\max(0,d-|V_i|)\le d/2 .
+\end{equation}
+For each $i,j$, including $i=j$, assume that disjoint $X\subseteq V_i$
+and $Y\subseteq V_j$ with $|X|,|Y|\ge\beta d$ have at least
+$\rho |X||Y|$ edges of colour $L(i,j)$ between them. Then
+\[
+ R\ge(110-o(1))d^6.
+\]
+If $R=O(d^6)$, the vertices can be repartitioned into twelve
+sets of sizes $d+O(1)$ so that only $O(d)$ edges disagree with $L$.
+\end{theorem}
+
+For example, the hypotheses hold for $\rho=1/2$ if one can
+partition the vertices into groups of sizes $d+o(d)$ with
+$o(d^2)$ disagreements. They also allow a fixed positive fraction
+of changes. Indeed, fewer than $\beta^2d^2/2$ changes suffice for
+the same $\rho$ and sizes. The sets $V_i$ in the theorem need not
+exhaust the graph. Theorem~\ref{up} supplies examples with the required
+density on large subsets. Theorem~\ref{lo} rules out removing all their
+rainbows by $o(d^2)$ recolourings that preserve balance.
+
+\section{Avoiding rainbow copies of \texorpdfstring{$K_{4,5}$}{K(4,5)}}\label{k45}
+
+\subsection{The square on twenty points}
+
+We use the same set of points and colours
+\[
+  Q=\{h,t\}\cup(\mathbb F_3\times\mathbb F_7^\times).
+\]
+Call all colours except $h$ ordinary. Each of three blocks
+$\{i\}\times\mathbb F_7^\times$, together with $h,t$, is a copy
+of $\mathbb F_7\cup\{\infty\}$ with $h=\infty$ and $t=0$.
+Define a symmetric square $T$ with diagonal $h$. Inside each
+copy use the usual polygonal one-factorization. Distinct finite
+points $u,v$ receive their midpoint $(u+v)/2$, interpreted in
+that copy, and an edge from $\infty$ receives its other endpoint.
+These rules agree on the common edge $ht$. Between distinct
+blocks put
+\[
+ T((i,u),(j,v))=(-i-j,-2/(uv)).
+\]
+This is a Latin square. At a point in one block the internal rule
+gives its own six block colours and $t$ off the diagonal.
+Each other block supplies the six colours of the third block.
+The rows at $h,t$ also have each colour once.
+
+For checking the table, write $(i,(-1)^r4^a)$ as $9r+3i+a$,
+with $r\in\{0,1\}$ and $i,a\in\{0,1,2\}$, and write $h=18,t=19$.
+In particular $T(h,x)=x$ for every $x$. Two ordinary colours are
+\emph{compatible} if one is $t$, or if both have the same block
+index and their field coordinates have a square ratio or are
+opposites. Equivalently, two numbers below $18$ must belong to
+the same consecutive triple $\{3j,3j+1,3j+2\}$ or be equal modulo
+nine. Equal colours are compatible.
+
+\begin{lemma}\label{options}
+Let $A,B\subset Q$ have sizes four and five respectively.
+\begin{enumerate}
+\item If $A\cap B=\{z\}$, omitting $(z,z)$ from $T[A,B]$
+cannot leave all nineteen ordinary colours.
+\item If $A\cap B$ is empty, omitting one entry in row or column
+$h$ cannot leave all nineteen ordinary colours.
+\item Suppose $A\cap B=\{h\}$ and $x\in(A\cup B)\setminus\{h\}$.
+Replace the entry on $hx$ by $h$, and the entry on $hh$ by
+an ordinary colour $y$. The resulting array cannot be rainbow
+if $x,y$ are compatible. For each incompatible ordered pair
+some choice of $A,B$ gives a rainbow.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the first two checks, fix $A$ and form the sixteen column sets
+$D_j=\{T(i,j):i\in A\}$ for $j\notin A$. Make a separate list of
+three-element sets $\{T(i,j):i\in A\setminus\{z\}\}$ with
+$z\in A$, taking either $j=z$ or $j\notin A$ with $h\in\{j,z\}$.
+Starting with the empty list, append full columns in increasing
+order, keeping their colour sets pairwise disjoint. At length
+four test whether the three unused ordinary colours appear as
+one of the three-element sets. A set obtained from a full column
+already selected would intersect that column and cannot match.
+The totals over all $A$ at lengths zero through four are
+\[
+ 4845,\qquad77520,\qquad284715,\qquad233118,\qquad14688 .
+\]
+There are no matches.
+
+For the third check enumerate all $1763580$ disjoint pairs
+$I,J$ of three and four ordinary letters. These are the sides
+after removing $h$. Skip any pair for which $T[I,J]$ does not
+have twelve distinct entries. Its set of colours must meet
+$I\cup J$ by the first check. If the intersection has size
+one, record its member $x$ and the ordinary colour $y$ missing
+from the union. These are exactly the successful changes, since
+the seven entries on the border are the letters of $I\cup J$.
+There are $864$ records and exactly $252$ distinct ordered pairs.
+They are all the incompatible pairs. Of these, $216$ occur twice
+and $36$ occur twelve times. For example $x=0,y=3$ works with
+$I=\{9,13,16\}$ and $J=\{0,6,10,11\}$.
+\end{proof}
+
+\subsection{Balancing with overlapping supports}
+
+\begin{proof}[Proof of Theorem~\ref{avoid}]
+Necessity follows from the degree sum. Write $n=20d+1$ with $d$
+even and at least $80$. Replace $h$ by a group $V_h$ of size $d+1$
+and each other point $x$ by a group $V_x$ of size $d$. Initially
+colour every edge by $T$ on its group indices, including edges
+within the same group.
+
+For each ordinary $x$ we will take a simple graph $J_x$ with $d/2$
+edges on $V_h$. The graphs must be edge-disjoint. At each vertex
+of $V_h$ require the labels of its incident graphs to be pairwise
+compatible. At most three labels other than $t$ can occur there.
+Indeed a label below $18$ is compatible among these labels only
+with its own triple and its opposite. The opposite is incompatible
+with the two other members of the triple.
+
+Recolour the edges of $J_x$ from $h$ to $x$. Index the $d$ vertices
+in $V_x$ by the two orientations of each edge of $J_x$. For the
+vertex indexed by $(u,v)$ recolour its edge to $u$ from $x$ to $h$.
+Each vertex outside $V_h$ initially had one excess edge of its own
+colour and lacked one of colour $h$. Its one change corrects both.
+At $u\in V_h$ the degrees were correct initially and each of the
+$\deg_{J_x}(u)$ edges gained in colour $x$ is offset by one lost
+in that colour. This adapts the construction of \cite{Main} by
+allowing different repair graphs to use common vertices.
+
+\hsec{Projection.}
+Suppose there were a rainbow copy. Two vertices in the same part
+cannot both belong to $V_x$ for $x\ne h$. From any common neighbour
+the edges to that group use at most one ordinary colour, so each
+common neighbour would require a distinct edge of colour $h$.
+
+If two vertices on one side lie in $V_h$, at most one vertex of
+the other side lies outside $V_h$, by the same reasoning applied
+at outside neighbours. Thus the opposite side also has at least
+two vertices in $V_h$. Applying the argument in both directions
+gives at least three vertices of $V_h$ on the four-vertex side and
+four on the other. In this internal three-by-four array each row
+needs an entry $h$ or $t$, since there are at most three incident
+colours besides these. This is impossible in a rainbow.
+
+The group indices are therefore distinct on each side. Two shared
+ordinary indices would both supply colour $h$. If $h$ and an
+ordinary $x$ are shared, the internal edge in $V_x$ uses $h$, so
+both edges between the two groups in the copy must have colour
+$x$. This too is impossible.
+
+For disjoint index sets the only edge of colour $h$ must be a
+changed edge incident to $V_h$. Deleting it contradicts
+Lemma~\ref{options}(2). With one shared index and no between-group
+change, deleting the internal edge contradicts
+Lemma~\ref{options}(1), since every other edge has an ordinary
+colour. If a between-group edge has changed, it now has colour
+$h$. The shared group must be $V_h$ and its internal edge has an
+ordinary colour $y$. This edge meets the changed edge to $V_x$
+at a vertex incident with both $J_y$ and $J_x$. Compatibility
+now contradicts Lemma~\ref{options}(3).
+
+\hsec{Constructing the graphs.}
+We give the small starting cases explicitly. For $d=82$ take
+three disjoint sets of $27$ vertices in $V_h$, indexed by
+$j=0,1,2$. Inside set $j$ form two cores $U,W$ of size eight
+and three further sets $B_0,B_1,B_2$ of sizes $4,4,3$, all
+disjoint. For $a=0,1,2$ write $x=3j+a$. Assign all edges from
+$B_a$ to $U$ to $J_x$ and all edges from $B_a$ to $W$ to
+$J_{x+9}$. Split the edges within $B_a$ between these two graphs
+and complete them inside $U,W$ respectively. The following
+table gives the edge counts in each graph. An entry $(p,q)$
+refers to $J_x$ first and $J_{x+9}$ second.
+\[
+\begin{array}{c|c|c|c|c}
+ a&\text{to cores}&\text{within }B_a&\text{within cores}&\text{total}\\
+ \hline
+ 0,1&(32,32)&(3,3)&(6,6)&(41,41)\\
+ 2&(24,24)&(1,2)&(16,15)&(41,41)
+\end{array}
+\]
+The two cores use $28$ and $27$ distinct edges out of $28$
+each. For $d=80$ remove one edge per graph within its core.
+These sets occupy $81$ vertices in either case. For $d=84$
+use three sets of $28$ vertices, with $|B_a|=4$ throughout.
+Each graph now uses $32+3+7=42$ edges, with $21$ edges used
+per core. In all three cases use any $d/2$ of the $64$ edges
+between the first cores of sets zero and one for $J_t$.
+
+To increase $d$ by six, add one vertex to each of the six cores.
+From each new vertex use three edges into each of the three
+corresponding $B_a$, with the label prescribed for this core
+and $a$. This adds exactly three edges to each graph other than
+$J_t$. For $J_t$ add a triangle on the new vertices in the three
+first cores. The graphs stay edge-disjoint. At a core vertex the
+labels other than $t$ lie in one triple, and at a vertex of $B_a$
+they lie in the pair $\{x,x+9\}$. This proves compatibility and
+completes the construction.
+\end{proof}
+
+\section{Three checks on the square of order twelve}
+
+We record explicitly the finite facts used below. The supplied
+Python and C++ programs verify them by different enumerations.
+The use of Latin rectangles to study proper bipartite colourings is
+classical, see for instance \cite{CD}. Here $L$ serves as a table
+of prescribed colours in a complete graph where balance allows
+many repetitions.
+
+\hsec{Rectangles.}
+The numbers of $3$-by-$4$ rectangles with $6$ through $11$ distinct
+symbols, in increasing order, are
+\[
+660,\quad 5940,\quad 30360,\quad 40260,\quad 25080,\quad 6600 .
+\]
+This accounts for all $\binom{12}3\binom{12}4=108900$ choices.
+In particular no rectangle is rainbow. Repeated row or column
+indices cannot give a rainbow either.
+
+
+\hsec{A short check by symmetry.}
+Here is another way to see the obstruction without enumerating
+rectangles. The off-diagonal entries give the doubly transitive
+one-factorization of $K_{12}$ in the classification of Cameron
+and Korchm\'aros \cite{CK}. See also \cite{DI} for background
+on symmetries. We give all the data needed for the argument.
+Use coordinates $0,1,\dots,10,\infty$ in that order. The
+corresponding point names and colour names in the displayed
+square are respectively
+\[
+  \mathtt{012a738b5964},\qquad \mathtt{1596274b8a03}.
+\]
+Thus $\infty$ is the diagonal colour in these coordinates.
+Writing $Q=\{1,3,4,5,9\}\subset\mathbb F_{11}$, each finite
+colour $c$ consists of
+\[
+ \{\infty,c\},\qquad \{c+r,c+2r\}\quad(r\in Q).
+\]
+Translations and multiplications by elements of $Q$ preserve the
+table up to the same permutations of the finite colours.
+The point permutation $x\mapsto-1/x$ exchanging $0$ and $\infty$
+also preserves it, permuting colours by
+$(1\,9)(2\,6)(4\,5)(7\,8)$, as one checks from these pairs.
+
+These symmetries act doubly transitively, since they act
+transitively and the translations are transitive away from $\infty$.
+They can send any unordered triple to $\{\infty,0,1\}$.
+First send a point to $\infty$. Order the other two so their
+difference belongs to $Q$, then translate and scale. The map
+$x\mapsto 1/(1-x)$ cycles these three points. A rainbow on these
+rows would need exactly one of their three columns to obtain
+colour $\infty$. By cycling the points take this column to be $0$.
+Its entries are $0,\infty,10$. To get colour $1$ the only
+available column is $6$, with entries $6,1,7$. Now the only
+columns disjoint in colour from both are $3$ and $8$, and their
+entries $(3,8,5)$ and $(8,5,4)$ overlap.
+
+\hsec{One extra vertex.}
+Call a permutation $\pi$ of $\al$ compatible if, upon appending
+$\pi$ as a row of $L$, neither a $3$-by-$4$ nor a $4$-by-$3$
+rainbow rectangle is created. Symmetry of $L$ allows us to use the
+same test on either side. The compatible permutations are exactly
+the twelve rows of $L$. Here is an exhaustive procedure.
+For $k\in\{3,4\}$ and $J\subseteq\al$ of size $k$, form a list
+$\mathcal B_J$. For each $I\subseteq\al$ of size $12/k-1$,
+if $L[I,J]$ has $12-k$ different entries, put their complement
+in $\mathcal B_J$. A permutation passes precisely when
+$\pi(J)\notin\mathcal B_J$ for every $J$. Extending permutations
+one position at a time from the left, check each $J$ as soon as
+its last position is filled. The numbers of surviving prefixes
+at lengths $0$ through $12$ are
+\[
+ 1,\ 12,\ 132,\ 1152,\ 6720,\ 22117,\ 32537,\ 17089,\
+ 1988,\ 43,\ 32,\ 23,\ 12 .
+\]
+Each old row passes since a repetition cannot yield a rainbow.
+The second implementation scans all $12!$ permutations.
+
+\hsec{One specified edge.}
+Fix endpoints of types $i,j$, and give their edge colour $c$.
+Let $W(i,j,c)$ count completions using $L$ elsewhere. To compute it,
+place $i$ on the three-vertex side and $j$ on the four-vertex side.
+Take two further row indices $I$ and three further column indices $J$.
+Count one if the following array is rainbow.
+\[
+ \begin{pmatrix}
+ c & L[i,J]\\
+ L[I,j]& L[I,J]
+ \end{pmatrix}
+\]
+Add the count with the two roles interchanged, always treating the
+endpoints as distinct vertices. Each of $I,J$ is an unordered set.
+A repeated index on one side would force a repetition away from the
+specified corner. For $i=j$ or $c=L(i,j)$ the count is zero.
+For $i\ne j$ and $c\ne L(i,j)$ the count is $16$ or $20$, and
+\begin{equation}\label{twenty}
+ W(i,j,3)=20\quad(i\ne j).
+\end{equation}
+Over all $12^3$ ordered triples the frequencies of $0,16,20$
+are $276,660,792$. One can equivalently examine the $6600$ rectangles
+with eleven symbols. Replacing either occurrence of the duplicated
+symbol by the absent one gives precisely the possible repairs.
+
+\section{A matching and one extra vertex}
+
+\begin{proof}[Proof of Theorem~\ref{up}]
+Take twelve ordinary groups of size $d$ and one vertex $w$.
+Colour ordinary edges according to $L$, including those inside
+a group. Initially colour every edge at $w$ with $3$. Each ordinary
+vertex sees every colour $d$ times. To balance $w$, use the following
+pairs of groups, with $L(i,j)=c$ in each column.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ c&0&1&2&4&5&6&7&8&9&\mathtt a&\mathtt b\\
+ \hline
+ ij&01&12&47&5\mathtt b&56&0\mathtt b&29&78&68&49&3\mathtt a
+\end{array}
+\]
+Every group appears at most twice. Split each group into two
+halves. Assign a separate half to each occurrence of its index.
+For each pair match its assigned halves bijectively and recolour
+each matched edge $xy$ from $c$ to $3$, and both $wx,wy$ from
+$3$ to $c$. The $11d/2$ matched edges have disjoint endpoints.
+The ordinary degrees in each colour are unchanged. At $w$ each
+$c\ne3$ gains $d$ edges and exactly $d$ edges keep colour $3$.
+
+\hsec{Ordinary copies.}
+Every rainbow copy avoiding $w$ uses exactly one matching edge
+between the sides. At least one is necessary by the rectangle
+check, and two would both have colour $3$.
+Call a pair of indices selected if it is in the displayed list of
+eleven pairs. For ordinary copies, take the three row and four column
+indices and mark the position of the matching edge. An index repeated on either side would repeat an unchanged colour in
+an unaffected row or column. The two sets are disjoint because any diagonal
+entry would give a second occurrence of colour $3$. Use the square to
+fill all positions except the marked one, which must be a selected
+pair and is filled with $3$. Keep the rainbow arrays. In each, consider
+all selected positions outside the row and column of the mark.
+Over the retained arrays, the total numbers of ways to choose zero,
+one or two of these positions with no common row or column are,
+respectively,
+\[
+ 220,\quad 200,\quad 30.
+\]
+To reproduce the totals one may scan the $108900$ rectangles and
+mark either occurrence of a doubled symbol when the only missing
+symbol is $3$, testing that the mark is selected. There are $d/2$
+choices for the marked edge. An additional prescribed matching
+edge replaces two free choices by $d/2$ choices. Two such edges
+cannot share a vertex, and the two remaining rows rule out a third.
+Inclusion and exclusion thus give the ordinary count
+\[
+ \frac d2\left(220d^5-200\frac d2d^3+
+                    30\left(\frac d2\right)^2d\right).
+\]
+
+\hsec{Copies through the extra vertex.}
+For a copy through $w$ let $k$ be its degree in the copy.
+Index the $k$ positions opposite $w$ by their group indices $J$
+and the $12/k-1$ ordinary positions on its side by $I$. Even if there is a
+matching edge across the sides, the indices within each of $I,J$
+are distinct, as repetitions persist on the unaffected rows or columns.
+Assign a half to each position $j\in J$ and write $h_j$ for its
+colour to $w$. Only assignments with distinct $h_j$ matter.
+Consider the array with ordinary entries $L(i,j)$ and the extra
+row $(h_j)_{j\in J}$. Write $F_k$ for the number of rainbow arrays
+and $D_k$ for the number of these with $I\cap J\ne\varnothing$.
+Write $P_k$ for the number of arrays having eleven distinct symbols,
+omitting $3$, with $L(i,j)=h_j$ for some $i\in I$, $j\in J$.
+The scan runs over all $\binom{12}{k}\binom{12}{12/k-1}2^k$
+choices for each $k$, with the two half-colours at $j$ given by
+the pairs using $j$ and by $3$ for an unused half. It gives
+\[
+\begin{array}{c|rrr}
+ k&F_k&D_k&P_k\\\hline
+ 3&130&110&110\\
+ 4&160&120&90 .
+\end{array}
+\]
+
+In a rainbow array no actual matching edge is possible, as the
+original colour of such an edge equals $h_j$ in its column. There is
+at most one common index of $I,J$ since each gives colour $3$.
+For that index we must avoid choosing the same vertex twice.
+If the copy uses a matching edge, the original array instead has
+just one duplicated colour, appearing on this edge and at $w$ in
+the same column, and omits $3$. These are exactly the arrays counted
+by $P_k$. Indeed $h_j\ne3$ specifies the unique group matched to
+the chosen half in position $j$, and the vertex chosen in that half
+determines its partner. A second matching edge would require another
+duplication. The two sides have disjoint ordinary indices in this case.
+The contribution through $w$ is therefore
+\[
+ \sum_{k\in\{3,4\}}
+ \frac{F_k d^6+(P_k-D_k)d^5}{2^k}.
+\]
+Adding both contributions gives the formula.
+\end{proof}
+
+The exponent in Theorem~\ref{up} is also accessible via a general
+construction. Suppose a symmetric Latin square of order $m$
+has the property that no assignment of its letters to the vertices
+of a graph $H$ with $m$ edges gives $m$ distinct edge entries.
+For even $d$, take $d/2$ blocks with two copies of each letter
+in each block, and an extra vertex $w$. Between blocks use the
+square. Within each block together with $w$, independently colour
+$K_{2m+1}$ by cyclic distances $1,\dots,m$. Every ordinary vertex
+sees every colour twice in its block together with $w$ and twice
+from each other block. Vertex $w$ sees every colour twice per
+block. The union of the block cliques with $w$ has $O_m(d)$
+edges and meets every rainbow $H$. This gives $O_H(d^{|V(H)|-1})$
+copies. The explicit matching above gives the more precise count
+for $K_{3,4}$.
+
+\section{Recovering twelve types from dense rectangles}
+
+Assume the hypotheses of Theorem~\ref{lo}. All implicit constants
+in this section may depend on $\rho$ and on a fixed upper bound
+for $R/d^6$ when one is in force.
+
+\begin{lemma}\label{root}
+For every vertex $v$ there is a permutation $\pi_v$ of $\al$
+such that for each $i$, at least $d/400$ neighbours of $v$ in $V_i$
+are joined to $v$ by colour $\pi_v(i)$.
+\end{lemma}
+\begin{proof}
+Join index $i$ to each colour meeting the threshold in $V_i$.
+If $s$ indices have at most $s-1$ colours in their joint neighbourhood,
+then at most $(s-1)d+144d/400$ edges go from $v$ into those groups.
+Here the first term uses balance and the second allows for all pairs
+below the threshold. On the other hand there are at least
+$sd-d/2-1$ such edges by \eqref{deficits}. This is impossible for
+large $d$. Apply Hall's theorem.
+\end{proof}
+
+\begin{lemma}\label{extension}
+Take $k\le6$ positions with prescribed indices in $\al$ and with a
+candidate set of size at least $d/400$ in the corresponding $V_i$
+at each position. On any set of pairs of positions prescribe the
+colours from $L$. There are $\Omega_\rho(d^k)$ ordered choices
+of distinct vertices respecting all prescriptions and avoiding up
+to two fixed vertices.
+\end{lemma}
+\begin{proof}
+First restrict to disjoint sets of size $\lceil d/3000\rceil$
+avoiding the fixed vertices. Greedy choice of these sets is possible
+since $6\lceil d/3000\rceil+2<d/400$ for large $d$. Choose vertices
+in order and keep at least a fraction $\rho/2$ of each remaining
+candidate set at each step. After at most five restrictions each
+such set still has size at least $\rho^5 d/96000>10\beta d$.
+For any one prescribed future pair fewer than $\beta d$ current
+candidates can have fewer than the required number of neighbours
+in its future set. Otherwise these candidates and the future set
+would violate the density hypothesis. There are at most five
+future sets, so more than $5\beta d$ choices are available at
+every step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lo}]
+It suffices to work on an arbitrary subsequence on which $R=O(d^6)$.
+In particular, any subsequence contradicting the lower bound is
+of this form. Choose one permutation as in Lemma~\ref{root} for
+each vertex.
+
+\hsec{Vertices.}
+If $\pi_v$ is incompatible, use a witnessing rectangle with $v$
+as the appended row. Transpose the rectangle if necessary. For the
+positions opposite $v$ restrict to the corresponding neighbours
+from Lemma~\ref{root}. For all other free positions take the
+entire indicated group, of size at least $d/2$ by \eqref{deficits}.
+Lemma~\ref{extension} gives $\Omega(d^6)$ rainbow copies through $v$.
+Passing to unlabelled copies costs at most a fixed factor. As every
+copy contains seven vertices, only $O(1)$ vertices have incompatible
+permutations. Discard these vertices temporarily. Assign each
+remaining vertex the unique type $i$ whose row is its permutation.
+Write $U_i$ for the resulting sets and $s_i=|U_i|$.
+
+\hsec{Edges.}
+Call an edge between distinct types $i,j$ incorrect if its colour
+$c$ differs from $L(i,j)$. Each incorrect edge $uv$ has a witnessing
+completion since $W(i,j,c)>0$. For each of the five free positions
+only one of $u,v$ is on the opposite side. Use the neighbours in
+Lemma~\ref{root} for that endpoint and apply
+Lemma~\ref{extension} to the remaining pairs. This gives
+$\Omega(d^5)$ rainbow copies per incorrect edge, hence there are
+$O(d)$ such edges in total. At this stage the chosen free vertices
+belong to prescribed $V_i$ and need not have the corresponding new
+types.
+
+\hsec{Excluding a dominant type.}
+A priori the last estimate could be vacuous if nearly all vertices
+had the same type. To rule this out fix $i$ and $j\ne i$. At most
+$O(1)$ vertices of $U_i$ can send $d/400$ or more edges of any
+one wrong colour $c\ne L(i,j)$ into $V_j$. Indeed, take one of
+the completions counted by $W(i,j,c)$, fixing only the vertex of
+type $i$. Use its wrong-colour neighbours as the candidate set for
+position $j$, the prescribed neighbours in Lemma~\ref{root} for
+the other positions opposite the fixed vertex, and full groups
+for those on its own side. Lemma~\ref{extension} gives $\Omega(d^6)$
+copies through this vertex. This proves the assertion, including
+the union over the eleven wrong colours.
+
+Every other vertex of $U_i$ sends at least $|V_j|-1-11d/400$
+edges of colour $L(i,j)$ into $V_j$. Counting ordered pairs in
+$U_i\times V_j$ by their second endpoints gives
+\[
+ (s_i-O(1))(|V_j|-1-11d/400)\le d|V_j|.
+\]
+As $|V_j|\ge d/2$, every $s_i$ is at most $2d$ for large $d$.
+
+\hsec{Group sizes and internal edges.}
+If $s_i>d$, every remaining vertex outside $U_i$ is incident to
+at least $s_i-d$ incorrect edges going into $U_i$, by balance.
+There are at least $10d-O(1)$ such vertices. We already bounded
+the incorrect edges by $O(d)$, so $s_i\le d+O(1)$.
+Since $\sum s_i=12d+O(1)$ we get $s_i=d+O(1)$ for every $i$.
+The colour $3$ occurs on only $O(d)$ edges across types and on
+only $O(d)$ edges at discarded vertices. Its total edge count is
+$(12d+1)d/2$. Consequently all but $O(d)$ of the
+$\sum_i\binom{s_i}{2}=6d^2+O(d)$ internal edges have colour $3$.
+Putting back the discarded vertices with arbitrary types proves
+the asserted agreement up to $O(d)$ changes.
+
+\hsec{The leading term.}
+
+Use this last partition of all vertices and call every disagreement
+with $L$ an error. Fix $0<\epsilon<1/10$ and set aside vertices
+incident to more than $\epsilon d$ errors. Their number $h$ is
+$O_\epsilon(1)$. Write the remaining sizes as $d+a_i$, where
+$a_i=O_\epsilon(1)$ and $\sum a_i=1-h$. At most $hd$ edges of
+colour $3$ touch a vertex set aside. Thus the number of colour-$3$
+edges between distinct remaining groups is at least
+\begin{align*}
+ \frac{(12d+1)d}{2}-hd-\sum_i\binom{d+a_i}{2}
+ &=\frac{11d}{2}-\frac12\sum_i a_i(a_i-1)\\
+ &=\frac{11d}{2}-O_\epsilon(1).
+\end{align*}
+The cancellation of $h$ here is why a bounded number of atypical
+vertices does not affect the leading lower bound.
+
+Every such edge has exactly twenty completions at the type level
+by \eqref{twenty}. For each, the five free vertices can be chosen
+from the indicated remaining groups in $d^5+O_\epsilon(d^4)$ ways,
+before checking edges. Coinciding vertices cost $O_\epsilon(d^4)$
+choices. Each of the five other edges incident to a specified
+endpoint rules out at most $\epsilon d(d+O_\epsilon(1))^4$
+choices through errors. For pairs of free vertices, the total
+number of errors is $O(d)$, so they rule out only $O_\epsilon(d^4)$
+choices in all. At least
+\[
+ (1-5\epsilon)d^5-O_\epsilon(d^4)
+\]
+valid choices remain for each completion. There is no overcount
+here. Every counted copy has just one error across its sides,
+and the endpoints of that error, their roles and the sets of types
+of the other vertices are recovered from the copy. The free types
+on each side are distinct, so each actual choice is also recovered.
+
+Multiplying and taking the lower limit yields
+$\liminf R/d^6\ge110(1-5\epsilon)$. Let $\epsilon$ decrease to
+zero.
+\end{proof}
+
+\section{Scope and reproducibility}
+
+For $K_{3,4}$ the two coefficients leave a gap even for colourings close to $L$.
+A general lower bound would also require an argument covering
+colourings without the twelve sets of Theorem~\ref{lo}. For the
+unrestricted problem these results still allow $R=0$ at arbitrarily
+large orders.
+
+The \href{\repo/tree/main/supplements/multiplicity/checks}{check directory}
+contains both tables and the following programs.
+For $K_{4,5}$, \texttt{four\_five.py} checks the first two
+parts of Lemma~\ref{options}, and \texttt{double.py} checks
+the third, including all $252$ examples for incompatible pairs.
+The C++ program \texttt{four\_five\_alt.cpp} constructs the table
+by coordinate arithmetic and checks all $75116880$ rectangles.
+The script \texttt{repairs.py} checks the field model and the
+construction, including every degree at $d=80,82,\ldots,90$.
+
+For $K_{3,4}$,
+\texttt{rectangles.py} counts repairs from nearly rainbow rectangles,
+extends compatible prefixes and builds the construction at four orders.
+\texttt{verify.cpp} counts the inside six entries before filling the
+two sides of a specified edge. It tests full permutations and enumerates
+the choices at the extra vertex using a separate encoding.
+For the exact count, \texttt{exact.py} computes the correction
+terms by inclusion and exclusion, while \texttt{count.cpp} constructs
+the entire graph and counts copies directly at $d=2,4,6$.
+The coordinate description is checked by \texttt{symmetry.py}.
+All these checks use integer arithmetic.
+
+\hsec{Formal scope.}
+The Lean theorem
+\href{\repo/blob/main/supplements/multiplicity/formal/Multiplicity.lean}{\texttt{K34.all\_orders}}
+constructs the balanced colouring for every even $d$ and proves
+the bound $19n^6$ for labelled rainbow injections. This bound
+also holds in the file for arbitrary maps that cover the twelve
+colours. The proof checks a collection of symmetries that move all
+row triples into three fixed positions, then handles their possible
+columns. The matching construction is implemented in $d/2$ layers
+of $24$ ordinary vertices each. A map that covers every colour
+either sends one of seven positions to the extra vertex or maps
+one of twelve pairs to a specified partner. Each event fixes one
+of the seven coordinates in terms of the other six. This gives
+the stated union bound. The exact polynomial in Theorem~\ref{up}
+and the lower bound in Theorem~\ref{lo} are proved in the paper, as is Theorem~\ref{avoid}.
+
+\medskip\noindent\textbf{Authorship.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6) was used
+extensively for the mathematical work, computation, writing and
+separate critical readings. No independent human verification is claimed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/811}{Erd\H{o}s problem \#811}, accessed 24 December 2026.
+\bibitem{CD} S.~Cho, J.~Cummings, C.~Defant and C.~Sonneborn,
+\href{https://doi.org/10.1016/j.akcej.2019.08.010}{Anti-Ramsey theory on complete bipartite graphs},
+AKCE International Journal of Graphs and Combinatorics 17 (2020), 948--951.
+\bibitem{CK} P.~J.~Cameron and G.~Korchm\'aros,
+\href{https://doi.org/10.1112/blms/25.1.1}{One-factorizations of complete graphs with a doubly transitive automorphism group}, Bulletin of the London Mathematical Society 25 (1993), 1--6.
+\bibitem{DI} D.~Duncan and E.~Ihrig,
+\href{https://doi.org/10.1216/rmjm/1022009279}{The structure of symmetry groups of almost perfect one factorizations}, Rocky Mountain Journal of Mathematics 30 (2000), 529--554.
+\bibitem{ET}
+P.~Erd\H{o}s and Zs.~Tuza,
+\href{https://doi.org/10.1016/S0167-5060(08)70377-7}{Rainbow subgraphs in edge-colorings of complete graphs},
+Annals of Discrete Mathematics 55 (1993), 81--88.
+\bibitem{II}
+\sixa, \href{https://github.com/6l5uar/erdos-811/blob/ded387a96ee321762f722434760ebe228e4675a5/paper/erdos811_general_theory.tex}{A general structural theory of Erd\H{o}s problem \#811}, companion paper II, \href{https://zenodo.org/records/25585806}{version 2.0.0}, revision \texttt{ded387a}, 24 December 2026. See open problem 1.
+\bibitem{Main} J.~Lopez,
+\href{\repo/blob/9aa4d714404fd5266a6a48c9b65635e3ba013603/paper.pdf}{Bicliques in balanced edge colourings. Sparse examples and the last equal tripartite case}, 24 December 2026.
+\bibitem{Latin} J.~Lopez,
+\href{\repo/blob/8bccd0465f449463e01246ad0770180dd02e43c2/supplements/latin/paper.pdf}{Latin squares and four rainbow bicliques}, supplement to \cite{Main}, 24 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
