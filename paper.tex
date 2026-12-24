@@ -1,0 +1,1802 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Bicliques in balanced edge colourings},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-811-bicliques}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 811\quad / \quad RAMSEY THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Bicliques and the octahedron}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{array}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\rb}{\mathrm{rb}}
+\newcommand{\sixa}{\texttt{6l5uar}}
+\newcommand{\noind}{\noindent}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hsec}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\begin{document}
+
+{\noindent\LARGE\bfseries\color{ink}Bicliques in balanced edge colourings\par}
+\smallskip
+{\noindent\large\color{teal}Sparse examples and the last equal tripartite case\par}
+\medskip
+{\noindent Javi Lopez\hfill 24 December 2026\par}
+\medskip\hrule
+\begin{abstract}
+Let $2\le a\le b$. We construct balanced
+$ab$-colourings of complete graphs with no rainbow $K_{a,b}$
+whenever $a\ge5$, when $a=4$ and $b\ge6$, and when $a=3$ and
+$b\ge5$. For $a=2$ we obtain $b=6,7,8$ and every $b\ge10$.
+The constructions use repaired blow-ups of one-factorizations,
+a bound for disjoint translates averaged over the row set,
+and obstructions in binary and odd-order groups.
+Every excluded pair admits examples at every sufficiently large
+admissible order. Some small cases use finite computations.
+We also exclude $K_{2,2,2}$ at every admissible order from
+$1705$ onwards, completing the negative results for
+$K_{a,a,a}$ with $a\ge2$. The octahedron result is proved in Lean.
+These are partial results on Erd\H{o}s problem~\#811.
+\end{abstract}
+
+\section{Results and previous work}
+
+A colouring of $K_n$ with $m$ colours is \emph{balanced} if each
+vertex has degree $(n-1)/m$ in each colour. A copy is \emph{rainbow}
+if all its edges have different colours. For a finite simple graph
+$H$ with $m$ edges the \emph{balanced rainbow property} asks that
+every balanced $m$-colouring of every sufficiently large complete
+graph contain a rainbow copy of $H$. Erd\H{o}s, Pyber and Tuza asked
+for a characterization of the graphs with this property
+\cite{Bloom,ET}. To disprove the property for a fixed graph, it is
+enough to give examples avoiding it at unbounded orders.
+
+\begin{theorem}[Computer-assisted]\label{thm:whole}
+Each biclique in the middle column fails the balanced rainbow property.
+For each such pair and every sufficiently large admissible $n$, there is
+a balanced $ab$-colouring of $K_n$ with no rainbow $K_{a,b}$. The last column gives the values with
+$b\ge a$ for which this paper gives no negative result.
+\[
+ \begin{array}{c|l|l}
+ \text{smaller side }a & \text{excluded widths }b & \text{other widths}\\\hline
+ 2 & 6,7,8\ \text{and all }b\ge10 & 2,3,4,5,9\\
+ 3 & b\ge5 & 3,4\\
+ 4 & b\ge6 & 4,5\\
+ a\ge5 & b\ge a & \text{none}
+ \end{array}
+\]
+\end{theorem}
+
+Stars have the property by choosing one incident edge of each
+colour. Both $K_{2,2}$ and $K_{2,3}$ also have it, see~\cite{I}.
+Thus only seven pairs of sizes are left outside the combined
+positive and negative results above. We make no assertion about
+those seven pairs.
+
+We call an order \emph{admissible} if $n=md+1$ for an integer
+$d>0$ with $nd$ even. Both conditions are necessary, the second by the
+degree sum in a colour. The cases $a=2,3,4$ of Theorem~\ref{thm:whole}
+follow from Theorems~\ref{thm:twoside}, \ref{thm:two-78},
+\ref{thm:tripleside}, \ref{thm:three-six} and~\ref{thm:halves}.
+For $a\ge5$, Theorems~\ref{thm:rectangles} and~\ref{thm:wide}
+give the initial ranges of orders. Their constructions for the
+smaller widths, the separate square cases and
+Theorem~\ref{thm:alllarge} enter the proofs of
+Theorems~\ref{thm:even-all} and~\ref{thm:odd-all}, which give
+all sufficiently large admissible orders.
+
+\begin{corollary}\label{cor:tripartite}
+Among the complete tripartite graphs $K_{a,a,a}$, $a\ge1$,
+precisely the triangle has the balanced rainbow property.
+\end{corollary}
+\begin{proof}
+The positive case is classical \cite{ET,I}.
+Theorem~\ref{thm:twos} below covers the octahedron.
+The cases $a=3,4,5$ are in~\cite{Earlier}, and $a\ge6$ are
+covered by~\cite{I,II}.
+\end{proof}
+
+\paragraph{Scope of the advance.}
+The first open problem of~\cite{II} lists, in particular, the
+small tripartite cases, the balanced bicliques from three through
+ten, the missing parities and small widths for $K_{5,b}$ and the
+general width problem for $K_{4,b}$. The results of~\cite{II}
+already include $K_{a,a}$ for $a\ge11$, $K_{6,b}$ for $b\ge80$,
+$K_{5,b}$ for odd $b\ge67$ and special sequences for smaller
+sides, including $K_{4,10}$, $K_{3,5}$ and $K_{2,6}$.
+The earlier paper~\cite{Earlier} excludes all sufficiently large
+complete multipartite graphs other than stars, and in particular
+gives both parities for $K_{5,b}$ when $b\ge2300$.
+The development notes \cite{Dev} test cyclic groupings for even
+$b$ on the smaller side five and describe the obstruction from
+contracting an edge in some two-row examples. Here we obtain explicit
+ranges leaving a short finite list.
+
+We use the one-factorization and random grouping ideas of~\cite{II}
+and the difference constructions of~\cite{GH,QC,II}. In an ordinary
+blow-up an edge between the two sides can fall inside a group.
+We have to control its colour. In the even construction we add a
+vertex to one group and compensate by moving a small number of
+edges. This leaves only three possible projections of a rainbow
+biclique. In the odd construction the group diagonal itself tells
+us the internal colour. For a different method requiring no long
+calculation, Theorem~\ref{thm:three-six} gives a direct example
+for $K_{3,6}$ by counting columns in cosets.
+
+\section{A balanced construction from an even number of groups}\label{sec:sixes}
+
+We give a way to use a quotient on $rm$ vertices, including $r=1$ when $m$ is even. The construction itself gives arbitrarily large balanced examples. One extra vertex is accounted for by disjoint cliques in a distinguished group.
+
+\begin{lemma}\label{lem:groups}
+Let $m\ge 2$, $r\ge 1$ and let $L$ be an edge colouring of $K_{rm}$ with a distinguished vertex $h$. At each vertex the $m-1$ ordinary colours have degree $r$ each and a special colour $*$ has degree $r-1$. The colour $*$ is absent when $r=1$. Fix $s\ge rm$ and put $d=s(s-1)$.
+
+There is a balanced colouring of $K_{rmd+1}$ with $m$ colours and a projection onto $V(K_{rm})$ with the following properties.
+\begin{enumerate}
+\item Two vertices of a rainbow copy having at least two common neighbours in the copy have different projections.
+\item For $a,b\ge 2$, $ab=m$, a rainbow $K_{a,b}$ requires at least one of the following configurations in $L$.
+\begin{itemize}
+\item A rainbow $K_{a,b}$.
+\item Two sets of $a,b$ vertices sharing exactly one vertex, with all $m-1$ cross edges between different vertices of distinct colours.
+\item Disjoint sets of $a,b$ vertices, with $h$ in one of them, such that deleting one cross edge incident to $h$ leaves $m-1$ distinct ordinary colours on the other cross edges.
+\end{itemize}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Replace each quotient vertex $x\ne h$ by a group $V_x$ of $d$ vertices and replace $h$ by a group $V_h$ of $d+1$ vertices. Initially give within-group edges colour $*$ and between-group edges their quotient colour.
+
+For every $x$ with $L(h,x)\ne *$, choose a set $S_x\subset V_h$ of size $s$, with all these sets disjoint. This is possible since $(rm-1)s\le d$. Partition $V_x$ into $s$ sets of size $s-1$, indexed by $u\in S_x$. Recolour the edges from $u$ to the corresponding set by $*$. Recolour the clique on $S_x$ by $L(h,x)$.
+
+Each vertex in $V_x$ initially has one excess edge of colour $L(h,x)$ and one missing edge of colour $*$ when $L(h,x)\ne *$, and otherwise has the desired degrees. The changes correct these counts. Vertices of $V_h$ already have the desired degrees. For $u\in S_x$, the $s-1$ changed edges to $V_x$ exactly compensate for the $s-1$ changed clique edges incident to $u$. Thus every colour has degree $rd$ everywhere.
+
+From any vertex the edges to any one group use at most one ordinary colour and possibly $*$. If two vertices project to the same group, then each common neighbour in a rainbow copy forces a different edge of colour $*$. This proves the first assertion.
+
+In a rainbow biclique both parts consequently project injectively. Two shared groups are impossible. If both are ordinary, their internal edges both have colour $*$. If one is $h$ and the other is $x$, the internal edge of $V_x$ has colour $*$, so the two cross edges between the groups must both have colour $L(h,x)$. This also contradicts the rainbow condition.
+
+If there is just one shared group $x\ne h$, the internal edge uses $*$, so all other edges retain their quotient colours. If only $h$ is shared and no between-group edge has changed, we again obtain the second configuration. Otherwise a changed edge from $V_h$ to $V_x$ uses $*$. The internal edge in $V_h$ must have an ordinary colour and hence have both endpoints in some $S_y$. One of its endpoints is incident to the changed edge and lies in $S_x$, so $y=x$. The internal edge has exactly the quotient colour $L(h,x)$ of the changed edge. Dropping the internal edge and restoring the changed edge therefore gives $m-1$ distinct quotient colours.
+
+Finally, disjoint projections use either no changed edge or one changed edge incident to $V_h$. These give the first and third configurations, respectively.
+\end{proof}
+
+\begin{corollary}\label{cor:groups-common}
+Suppose every pair of vertices of an $m$-edge graph has at least two common neighbours. If the graph has a rainbow copy in the colouring of Lemma~\ref{lem:groups}, its vertices project injectively. In the quotient, either the copy is rainbow or deleting one edge incident to $h$ leaves $m-1$ distinct ordinary colours.
+\end{corollary}
+\begin{proof}
+Apply the first assertion of the lemma and use that at most one between-group edge of the copy has changed.
+\end{proof}
+
+\paragraph{Filling the admissible orders.}
+The conclusions of Lemma~\ref{lem:groups} hold more generally for any
+positive even $d$ and integer $s$ satisfying
+\[
+ t s\le d+1,\qquad d\le s(s-1),\qquad t=r(m-1).
+\]
+Here $t$ is the number of quotient vertices joined to $h$ by an ordinary
+colour.  Choose disjoint $s$-sets $S_x$ in $V_h$ for these $t$ vertices.
+On each $S_x$ choose any simple graph $J_x$ with $d/2$ edges.  Index
+the $d$ members of $V_x$ by the two orientations of each edge of $J_x$.
+For $(u,v)$ such an orientation, change the edge from its member of
+$V_x$ to $u$ to colour $*$.  Give the edges of $J_x$ colour $L(h,x)$.
+All remaining colours are as in the initial blow-up.
+
+Every member of an active group $V_x$ changes exactly one incident
+edge.  At $u\in S_x$ the $\deg_{J_x}(u)$ edges changed to $*$
+are offset by exactly that many edges of $J_x$ changed from $*$ to
+$L(h,x)$.  Each colour therefore has degree $rd$ everywhere.  From
+any vertex to one group there is still at most one ordinary colour.
+Moreover an ordinary internal edge in $V_h$ still has both ends in a
+single $S_y$, with colour $L(h,y)$.  If it shares a vertex with a
+changed edge to $V_x$, disjointness of the sets gives $y=x$.
+These are precisely the properties used in the projection and
+shared-group arguments, so both conclusions and
+Corollary~\ref{cor:groups-common} follow unchanged.
+
+For $d\ge t(t+2)-1$, take $s=\lfloor(d+1)/t\rfloor$.  Indeed
+$s\ge t+2$, hence $s(s-1)\ge s(t+1)>d$ since $d+1<t(s+1)$.
+For $r=1$ and even $m$ this covers every even $d\ge m^2-2$.
+These are all the sufficiently large admissible degrees.  A balanced
+$m$-colouring has order $md+1$, which is odd, so the degree sum in
+one colour forces $d$ to be even.
+
+
+\begin{theorem}[Computer-assisted]\label{thm:twos}
+For $n\ge1705$ there is a balanced $12$-colouring of $K_n$ with no
+rainbow $K_{2,2,2}$ if and only if $n\equiv1\pmod{24}$.
+The construction also works for $n=12s(s-1)+1$ with $s\ge12$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from the degree sum. For sufficiency write $n=12d+1$
+with $d$ even and $d\ge142$, or take the stated clique construction.
+Apply Corollary~\ref{cor:groups-common} with $r=1$, $m=12$ and any $h$. Two vertices in different parts have both vertices of the third part as common neighbours. Two vertices in one part have four common neighbours. Use the following symmetric quotient matrix, with the diagonal ignored.
+\[
+\setlength{\arraycolsep}{4pt}
+\left(\begin{array}{rrrrrrrrrrrr}
+ - &3&7&10&0&4&6&2&9&5&1&8\\
+ 3& - &4&2&6&9&10&1&5&7&8&0\\
+ 7&4& - &9&1&3&2&6&0&8&10&5\\
+ 10&2&9& - &7&5&3&8&1&6&0&4\\
+ 0&6&1&7& - &8&5&4&10&2&9&3\\
+ 4&9&3&5&8& - &1&0&2&10&6&7\\
+ 6&10&2&3&5&1& - &7&8&0&4&9\\
+ 2&1&6&8&4&0&7& - &3&9&5&10\\
+ 9&5&0&1&10&2&8&3& - &4&7&6\\
+ 5&7&8&6&2&10&0&9&4& - &3&1\\
+ 1&8&10&0&9&6&4&5&7&3& - &2\\
+ 8&0&5&4&3&7&9&10&6&1&2& -
+\end{array}\right)
+\]
+Each row contains every ordinary colour $0,\ldots,10$ once. A projected copy would have to use all eleven. On each six-element set, delete each of its fifteen perfect matchings in turn and count distinct colours on the remaining twelve edges. The counts from \texttt{twos\_check.py} are
+\[
+\begin{array}{c|rrrrrrr}
+\text{colours}&4&5&6&7&8&9&10\\
+\text{copies}&10&28&68&692&4026&6120&2916.
+\end{array}
+\]
+These exhaust the $15\binom{12}{6}=13860$ copies and none uses eleven colours.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{thm:sixes}
+For every even $d\ge1294$ there is a balanced $36$-colouring of $K_{36d+1}$ with no rainbow $K_{6,6}$.
+\end{theorem}
+
+\begin{proof}
+Use Lemma~\ref{lem:groups} with $r=1$, $m=36$, on $\Z/35\Z\cup\{\infty\}$ with $h=\infty$. For $d=1,\ldots,17$ take $s_d$ in the following order.
+\[
+28,10,21,13,22,2,4,34,32,16,20,18,1,9,25,3,33.
+\]
+The matching of colour $c\in\Z/35\Z$ consists of
+\[
+ \{c,\infty\},\qquad \{c+s_d,c+s_d+d\}\quad(1\le d\le17).
+\]
+Indeed $s_d,s_d+d$ run through all nonzero residues, and every finite edge occurs once by orienting it to have difference in $\{1,\ldots,17\}$.
+
+Only the second and third configurations of the lemma need checking, since the quotient uses just $35$ colours. In the third case put $\infty$ in the first part by exchanging sides if necessary. Translate the finite letters of the first part $A$ so that a largest cyclic gap ends at zero. Translation preserves $h$ and permutes the colours. The finite letters thus start at zero and the successive gaps do not exceed $35$ minus the last entry. Allow ties. This gives $50160$ lists without $\infty$ and $9865$ with $\infty$.
+
+For each list put $D_y=\{L(x,y):x\in A,\ x\ne y\}$. In the second configuration choose the common letter $z\in A$ and set $F=D_z$. In the third configuration choose $z\notin A$ as the endpoint of the deleted edge opposite $\infty$ and set $F=D_z\setminus\{L(\infty,z)\}$. In both cases $|F|=5$. The remaining five letters of the other part must lie outside $A\cup\{z\}$ and have pairwise disjoint sets $D_y$ avoiding $F$.
+
+The program \texttt{sixes\_check.c} performs this test by adjoining available letters in increasing order and retaining only those whose sets avoid all previous choices. A branch stops when too few letters remain. The numbers of recursive calls at depths zero through five are
+\[
+\begin{array}{c|rrrrrr}
+\text{shared letter}&360150&4047679&1835255&26856&143&0\\
+\text{disjoint parts}&295950&2434998&607286&6678&29&0.
+\end{array}
+\]
+Neither case permits five choices, which proves the theorem.
+\end{proof}
+
+\section{Odd balanced bicliques at every admissible order}\label{sec:odd5}
+
+For odd $m$ there is a direct construction with a useful constraint on a shared letter. The construction provides a balanced example at every admissible order.
+
+\begin{lemma}\label{lem:oddgroups}
+Let $L$ be a symmetric Latin square on an $m$-element set $X$ with $L(x,x)=x$ for every $x$. Extend it by $L(x,\infty)=L(\infty,x)=x$. For $a,b\ge2$ and $ab=m$, suppose that there are no sets $A,B\subset X\cup\{\infty\}$ of sizes $a,b$, respectively, with $\infty\notin A\cap B$ and all $m$ entries $L(x,y)$ for $x\in A$, $y\in B$ distinct. Then for each $d\ge1$ there is a balanced $m$-colouring of $K_{md+1}$ with no rainbow $K_{a,b}$.
+\end{lemma}
+
+\begin{proof}
+Use a group of $d$ vertices for every letter of $X$ and a single vertex for $\infty$. Give every edge the corresponding entry of the square, using $L(x,x)=x$ inside the group for $x$. Each vertex of this group has $d-1$ internal edges and one edge to $\infty$ of colour $x$. Each other colour occurs on the $d$ edges to its unique other group. The vertex $\infty$ has $d$ edges of each colour.
+
+Two vertices of a biclique in the same part cannot have the same letter in a rainbow copy, as they send edges of equal colour to every opposite vertex. Thus a copy gives the stated sets. A shared finite letter is allowed, but the colour on that diagonal entry is prescribed.
+\end{proof}
+
+A one-factorization on $X\cup\{\infty\}$ gives such a Latin square by naming the colour on $x,\infty$ after $x$, then setting $L(x,x)=x$. For $a=b$ one may assume $A\subseteq X$ by interchanging the sides. In particular any exclusion based only on disjointness of the sets of off-diagonal colours still suffices here. The diagonal condition is useful for the next example.
+
+\begin{theorem}[Computer-assisted]\label{thm:odd5}
+For every $d\ge1$ there is a balanced $25$-colouring of $K_{25d+1}$ with no rainbow $K_{5,5}$.
+\end{theorem}
+
+\begin{proof}
+Use $X=\Z/25\Z$ and the following values of $s_i$ for $1\le i\le12$.
+\[
+ 3,\ 13,\ 2,\ 12,\ 14,\ 20,\ 11,\ 23,\ 24,\ 7,\ 10,\ 22 .
+\]
+For each $c\in X$ take the matching consisting of
+\[
+  \{c,\infty\},\qquad \{c+s_i,c+s_i+i\}\qquad(1\le i\le12).
+\]
+The entries $s_i,s_i+i$ run through all nonzero residues, and every finite edge occurs once by taking the orientation with difference in $1,\ldots,12$. Use the resulting square in Lemma~\ref{lem:oddgroups}.
+
+For each of the $\binom{25}5=53130$ possible first sides $A\subseteq X$, form the $26$ sets
+\[
+ D_y=\{L(x,y):x\in A\}\qquad(y\in X\cup\{\infty\}).
+\]
+Each has five elements, including the prescribed diagonal colour when $y\in A$. A second side exists precisely when five of these sets partition $X$. The program \texttt{odd5\_check.py} begins with all colours uncovered. It chooses the least uncovered colour and tries every set containing it and disjoint from the covered colours. It repeats after removing the chosen set from the uncovered colours. No search reaches the empty set. This proves the theorem.
+\end{proof}
+
+For $K_{7,7}$ the ordinary polygon colouring has a subgroup and a transversal whose cross sums run through all $49$ colours, with one shared letter. We instead choose a different cyclic starter.
+
+\begin{theorem}[Computer-assisted]\label{thm:sevens}
+For every $d\ge1$ there is a balanced $49$-colouring of $K_{49d+1}$ with no rainbow $K_{7,7}$.
+\end{theorem}
+
+\begin{proof}
+Use letters $\Z/49\Z\cup\{\infty\}$. For $i=1,\ldots,24$ take the following $s_i$ in order.
+\[
+\begin{array}{rrrrrrrrrrrr}
+ 30&36&25&17&4&5&27&48&24&10&32&1\\
+ 3&37&46&41&18&45&23&19&26&22&6&40
+\end{array}
+\]
+For each colour $c\in\Z/49\Z$, take the edges
+\[
+ \{c,\infty\},\qquad \{c+s_i,c+s_i+i\}\qquad(1\le i\le24).
+\]
+The $48$ entries $s_i,s_i+i$ run through the nonzero residues, so each colour forms a perfect matching. Every finite edge occurs once since exactly one orientation has difference in $\{1,\ldots,24\}$. Translating the finite letters by $t$ translates the colours by $t$.
+
+Apply Lemma~\ref{lem:oddgroups}. If all entries across two sets $A,B$ of size seven are distinct, then they share at most one letter, since two shared letters yield two equal entries by symmetry. It suffices to rule out even the weaker requirement of distinct off-diagonal entries. We may include sides containing $\infty$ in this check.
+
+With $L$ the base colouring define
+\[
+ D_y=\{L(x,y):x\in A,\ x\ne y\}
+ \qquad(y\in\Z/49\Z\cup\{\infty\}).
+\]
+For $y\in B$ the seven sets $D_y$ must be pairwise disjoint, since they record the off-diagonal entries. The one possible shared letter is allowed. Indeed $D_y$ has size six for $y\in A$ and seven otherwise.
+
+The finite check in \texttt{sevens\_check.c} tests this condition. Translate $A$ so that a largest cyclic gap in its finite letters ends at $0$. Thus the finite letters in increasing order start with $0$ and every successive gap is at most $49$ minus the last entry. Generate all such lists with either seven finite letters, or six followed by $\infty$. Ties for the largest gap are allowed. There are $1873161$ and $301368$ lists respectively.
+
+For each list form the graph on the $50$ letters joining $y,y'$ precisely when $D_y\cap D_{y'}=\varnothing$. Starting with all letters, successively choose the least available letter, test all extensions using only its larger available neighbours, then remove the chosen letter and continue. A branch ends if fewer letters remain than the number still needed. The numbers of recursive calls at depths zero through seven are
+\[
+ 2174529,\ 95679276,\ 569104615,\ 198887961,\ 2402002,\ 7597,\ 14,\ 0.
+\]
+There is no seven-clique. This excludes every projection required by a rainbow copy.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{thm:nines}
+For every $d\ge1$ there is a balanced $81$-colouring of $K_{81d+1}$ with no rainbow $K_{9,9}$. There is also a balanced $27$-colouring of $K_{27d+1}$ with no rainbow $K_{3,9}$.
+\end{theorem}
+
+\begin{proof}
+Write $F=\mathbb F_3[T]/(T^3-T-1)$, a field since the cubic has no root in $\mathbb F_3$. Encode $a+bT+cT^2$ by $a+3b+9c$ with coefficients represented by $0,1,2$. On $F$ define a symmetric operation $L$ by $L(x,x)=x$ and
+\[
+ L(x,y)=x-T^2(y-x)
+\]
+after ordering distinct inputs so that $y-x$ is a square. This orientation is unique since $-1$ is a nonsquare. As $z$ runs over the nonzero squares, the differences $L(x,x+z)-x=-T^2z$ and $L(x,x-z)-x=-(T^2+1)z$ run through the two square classes, because $(T^2+1)^{13}=-1$. Thus $L$ is a Latin square.
+
+On $F\times\mathbb F_3$ define another symmetric idempotent Latin square by
+\[
+ L'((x,i),(y,j))=
+ \begin{cases}
+ (L(x,y),i),&i=j,\\
+ (-x-y,-i-j),&i\ne j.
+ \end{cases}
+\]
+Indeed the three column layers in each row map bijectively to three distinct layers of labels. Extend both squares by the singleton $\infty$ as in Lemma~\ref{lem:oddgroups}.
+
+For $K_{3,9}$ the program \texttt{layers\_check.cpp} checks all $\binom{28}3=3276$ first sides in the smaller square. For $K_{9,9}$ call the two sides $A,B$. If $\infty$ is present put it in $A$. Otherwise let $n_i,m_i$ count the letters of $A,B$ in layer $i$. The number of entries in layer $-k$ is $\sum_i n_i m_{k-i}$, which must be $27$ for each $k$. The matrix of this system in $m$ has determinant of absolute value
+\[
+ n_0^3+n_1^3+n_2^3-3n_0n_1n_2
+ =\tfrac92\sum_{i\in\mathbb F_3}(n_i-n_{i+1})^2.
+\]
+Unless $n=(3,3,3)$ it follows that $m=(3,3,3)$, the unique solution. Thus after interchanging the sides we need only consider $n=(3,3,3)$ when $\infty$ is absent.
+
+Permuting the three layers preserves the square up to the same permutation on labels. So do the maps
+\[
+ (x,i)\mapsto(sx+t_i,i),\qquad s\text{ a nonzero square},\qquad
+ t_0+t_1+t_2=0.
+\]
+For different layers this follows because $-i-j$ is the third layer. For equal layers it follows from the definition of $L$. Order the finite layer sizes of $A$ decreasingly. In layer zero choose the minimum binary mask under all square multiplications and translations giving a set containing zero, with the field codes as bit positions. In layer one do the same using just translations if that layer is nonempty. These choices are simultaneous since $t_0,t_1$ are free, and we enumerate all subsets of the prescribed size in layer two. The program checks $938538$ lists with $\infty$ and $3080025$ without it.
+
+In either square form the column sets $D_y$ of entries on the rows in $A$. For $K_{3,9}$ allow the column $\infty$ if $\infty\notin A$. For $K_{9,9}$ use just finite columns by the choice of sides. Whenever $\infty\in A$, discard columns in $A$, since a shared finite letter would cause two equal entries in that column. The remaining sets each have $|A|$ elements. A second side requires nine of them partitioning all labels. Choose an uncovered label, try each available column containing it, and remove all columns meeting the one chosen. Stop a branch if there are too few columns left. Neither square permits a partition, proving both claims by Lemma~\ref{lem:oddgroups}.
+\end{proof}
+
+\section{Two balanced bicliques from the ternary plane}\label{sec:planes}
+
+\begin{theorem}[Computer-assisted]\label{thm:planes}
+Let $k=8$ or $10$ and $m=k^2$. For every even $d\ge m^2-2$ there is a balanced $m$-colouring of $K_{md+1}$ without a rainbow $K_{k,k}$.
+\end{theorem}
+
+\begin{proof}
+Put $p=(m-1)/9$, so $p=7$ or $11$, and let $G=\mathbb F_3^2\times\mathbb F_p$. Use Lemma~\ref{lem:groups} with $r=1$ on $G\cup\{\infty\}$, taking $h=\infty$. Give distinct finite letters $x,y$ colour $x+y$ and give $x,\infty$ colour $2x$. This is a one-factorization since doubling is bijective and $2x$ is exactly the colour missed by $x$ on the finite letters.
+
+The quotient has only $m-1$ colours. For the other two configurations of Lemma~\ref{lem:groups}, exchange the two sides if necessary, and let $A,B$ be their finite letters. Write $A+B$ for the multiset of all pairwise sums, $2A$ for the multiset of doubles and $\uplus$ for multiset union adding multiplicities. A subtraction of $[0]$ removes one zero. Each row of the following table requires that the last column consist of every element of $G$ once.
+\[
+\begin{array}{c|c|c|l|l}
+ j & |A| & |B| &\text{pinned entries}&\text{required multiset}\\\hline
+ 0&k&k&0\in A,\ 0\in B &(A+B)-[0]\\
+ 1&k&k-1&0\in A &(A+B)\uplus(2A-[0])\\
+ 2&k-1&k-1&0\in A &(A+B)\uplus 2A\uplus 2B
+\end{array}
+\]
+
+In row 0 the parts share a finite letter and avoid $\infty$. Translate the common letter to zero, which just translates all colours by the same amount. In row 1 only the second part uses $\infty$. If there is a deleted edge incident to $\infty$, translate its other endpoint to zero. If there is a shared finite letter, translate it to zero. Then the omitted sum $0+0$ and the doubled colour $2\cdot 0$ agree, giving the same formula. In row 2 the shared letter is $\infty$, so translate any finite letter of the first part to zero.
+
+Here are details of the finite exclusion test. For $v\in\mathbb F_3^2$ let $\alpha_v,\beta_v$ count letters of $A,B$ above $v$. With convolution on the plane, the number of required colours above $v$ gives the equation
+\[
+ (\alpha*\beta)_v+[j\ne0]\alpha_{-v}+[j=2]\beta_{-v}
+  -[j\ne2][v=0]=p.
+\]
+Brackets in this equation denote indicators. Enumerate nonnegative count vectors with the prescribed totals, entries at most $p$, and positive counts at pinned positions. Order the points $(x,y)$ by $x+3y$ for representatives $0,1,2$. Keep the lexicographically largest first vector in each orbit under the $48$ invertible linear maps. For row 2 also allow translations of the plane, since the finite letter pinned in that row is arbitrary. After selecting this representative, a translation in the last coordinate can again put a letter above zero at zero. No symmetry reduction of the second vector is needed.
+
+For each surviving pair introduce a variable in $\mathbb F_p$ for the last coordinate of every finite letter. Order the variables by listing $A$ then $B$, within each in increasing order of projected point. Pin the first coordinate variable of each indicated side to zero. Above each $v$ the table gives $p$ linear forms in these variables, each a sum of two coordinates or twice one coordinate. In row 0 remove the sum of the two pinned coordinates and in row 1 remove the double of the pinned coordinate. The $p$ forms must be pairwise distinct and their sum must vanish in $\mathbb F_p$.
+
+Solve the homogeneous linear system of the pins and the nine sums by Gaussian elimination, choosing pivots from right to left. In the increasing list of free variables each difference of two forms over the same point must be nonzero. An identically zero difference rules out the pair at once. Otherwise each difference forbids a single value of its last variable with nonzero coefficient once the preceding variables are fixed. Try all non-forbidden values recursively, normalizing the first nonzero free variable to $1$ by homogeneity.
+
+The counts from \texttt{planes\_check.py} are as follows. The last column counts recursive calls including the root, with no call for an identically zero difference.
+\[
+\begin{array}{cc|rrrrr}
+ k&j&\text{first vectors}&\text{pairs}&\text{max.\ dimension}&
+ \text{immediate exclusions}&\text{calls}\\\hline
+ 8&0&195&1&6&0&21\\
+ 8&1&195&3&5&0&448\\
+ 8&2&37&24&6&6&507\\
+ 10&0&643&2&9&0&1125\\
+ 10&1&643&2&9&0&78495\\
+ 10&2&106&2&9&0&93733
+\end{array}
+\]
+No assignment survives. The independent enumeration in \texttt{planes\_alt.cpp} tests all pairs of projected count vectors directly after the same reduction of the first vector and does not normalize the first nonzero variable. It gives the same exclusions.
+\end{proof}
+
+\section{All bicliques with smaller side five}\label{sec:rectangles}
+
+The polygon construction with random grouping in \cite{II} excludes $K_{5,b}$ for odd $b\ge67$. Here the two quotient constructions give both parities. We use a graph on translates to bound the number of possible label sets. For the remaining small values we solve binary linear systems.
+
+\begin{theorem}[Computer-assisted]\label{thm:rectangles}
+For every $b\ge5$, the graph $K_{5,b}$ fails the balanced rainbow property.
+\end{theorem}
+
+\subsection{Random grouping}
+
+Put $m=5b$, $N=3m$ and
+\[
+ P=\frac{3^m}{\binom Nm},\qquad
+ G=5^b\binom{3b}b,\qquad
+ T=\binom N5 G P.
+\]
+Use a polygon on $\Z/q\Z\cup\{\infty\}$ with odd $q$. The label of a finite edge $xy$ is $(x+y)/2$ in $\Z/q\Z$, and that of $x\infty$ is $x$. These are the labels of a one-factorization. We distinguish the original labels from the final colours.
+
+For odd $b$ take $q=N$ and fill in the finite diagonal with its row index. Apply the construction in Lemma~\ref{lem:oddgroups} on $N$ labels, then group them uniformly at random into $m$ triples. This gives balanced colourings on $Nd+1$ vertices for every $d\ge1$. The argument for injective projections on each side still applies after grouping. Any $m$ distinct labels have probability $P$ of receiving distinct colours.
+
+For even $b$ take $q=N-1$, with $h=\infty$. Distribute the $q$ labels uniformly into $m-1$ ordinary triples and one special pair. This has the degrees required in Lemma~\ref{lem:groups} with $r=3$. For $m$ specified distinct labels the probability of distinct colours is again $P$, since
+\[
+ \frac{2\cdot3^{m-1}}{\binom{N-1}m}=P.
+\]
+For $m-1$ specified distinct labels the probability of distinct ordinary colours is $3^{m-1}/\binom{N-1}{m-1}=P$. Allowing the special colour as well changes this to $(2m+1)P/3$. In all these tests a repeated original label already makes the event impossible.
+
+Fix the side $A$ of size five and call each letter of the other side a column. A full column supplies five labels. After fixing $j$ full columns with all labels distinct, at most $N-5j$ choices remain for a further full column. Indeed it suffices to inspect one row of $A$, which sees each label at most once among the allowed columns. For odd $b$ this argument uses finite columns only. Thus the number of unordered choices of $b$ full columns is at most $G$. In the even case, after fixing a first short column of four labels, at most $(N-1)-4-5j$ choices remain after $j$ further full columns. In either parity the bound after fixing $d$ columns, including a short column when needed, is
+\[
+ G_d=\frac{\prod_{j=d}^{b-1}(N-5j)}{(b-d)!},
+ \qquad G_0=G,\qquad \frac{G_{d+1}}{G_d}=\frac{b-d}{N-5d}.
+\]
+
+For odd $b$ there are $\binom N5$ finite first sides, and the column $\infty$ can be absent or fixed first. A first side containing $\infty$ has $\binom N4$ choices and uses finite columns only. The union bound is therefore
+\begin{equation}\label{eq:oddrough}
+ T\left(\frac{16}{15}+\frac5{N-4}\right).
+\end{equation}
+For even $b$ there are $\binom N5$ choices for $A$. The first configuration of Lemma~\ref{lem:groups} contributes at most $T$. In the second one choose the common letter in five ways, then use $G_1=G/15$. This contributes at most $(2m+1)T/9$. In the third one, if $\infty$ lies in the column side, there are five choices of the other endpoint of the deleted edge. If $\infty\in A$, there are at most $N$ choices of that endpoint and only a fraction $5/N$ of all first sides contain $\infty$. Thus each orientation contributes at most $T/3$. The full union bound is
+\begin{equation}\label{eq:evenrough}
+ T\left(\frac53+\frac{10b+1}9\right).
+\end{equation}
+
+The expression in \eqref{eq:oddrough} is below $4/5$ at $b=56$, and that in \eqref{eq:evenrough} is below $91/100$ at $b=65$. Both decrease thereafter. Indeed
+\[
+ R(t)=\frac{\binom{3t+3}{t+1}}{\binom{3t}t}
+ =\frac{3(3t+1)(3t+2)}{2(t+1)(2t+1)}
+ =\frac{27}4-\frac{27t+15}{8t^2+12t+4}
+\]
+increases to $27/4$, with $R(280)>67/10$. For $b\ge56$ the ratio upon increasing $b$ by one in either expression is at most
+\[
+ \left(\frac{851}{836}\right)^5\frac{57}{56}\,
+ \frac{5\cdot3^5(27/4)}{(67/10)^5}<\frac7{10}.
+\]
+
+\subsection{Counting disjoint translates by occupancy}
+
+For odd $31\le b\le55$ and even $38\le b\le64$ we improve the counts of finite columns. The following self-contained estimate uses the occupancy method of \href{https://arxiv.org/abs/1508.04675}{Davies, Jenssen, Perkins and Roberts}. It takes account of the particular neighbourhoods arising from translates.
+
+Fix $A\subset\Z/q\Z$ of size $a\ge 2$, and write $d=|A-A|-1$. Make a graph on $\Z/q\Z$ by joining different $y,z$ when $(A+y)\cap(A+z)\ne\varnothing$. This graph is $d$-regular. Write $i_k(A)$ for its number of independent $k$-sets. Define
+\[
+ E_j=\max\{0,\min(d-a-j+2,(a-j)^2-\max(0,a-2j))\}
+ \quad(1\le j<a).
+\]
+Let $h_1=1$ and $h_{j+1}=E_jh_j/(j+1)$. Put
+\[
+ H(t)=\sum_{j=1}^a h_j t^{j-1},\qquad
+ L(t)=\sum_{j=1}^a jh_j t^{j-1},\qquad
+ F(t)=\frac{L(t)}{(1+t)L(t)+dtH(t)} .
+\]
+
+\begin{lemma}\label{lem:columnpack}
+For $8\le k\le q/a$ and $y>0$,
+\[
+ i_k(A)\le
+ \frac{\exp\!\left(q\int_0^y F(t)\,dt\right)}
+ {y^k\displaystyle\sum_{j=0}^8\prod_{\ell=1}^{j}
+       \frac{k-\ell+1}{y(q-a(k-\ell))}} .
+\]
+\end{lemma}
+
+\begin{proof}
+The neighbourhood of zero consists of differences $a_i-a_j$, $i\ne j$, indexed by ordered pairs of elements of $A$. Multiple representations are allowed. For an independent set in the neighbourhood choose one representation for each member. Their first indices are distinct, and so are their second indices, since sharing a first or a second index forces adjacency. Thus the set has size at most $a$. After $j$ choices, there are at most $(a-j)^2-\max(0,a-2j)$ further possible pairs, excluding the diagonal in the two remaining index sets. Also the $a-1$ differences with the same first index as the first choice form a clique, and the other $j-1$ choices lie outside this clique. Hence there are at most $E_j$ extensions, including when we restrict to any induced subgraph of the neighbourhood.
+
+Give an independent set $I$ probability proportional to $t^{|I|}$ for $t>0$. Condition on the choices outside a vertex and its neighbourhood. If the neighbourhood is nonempty in $I$, the vertex itself is absent and the choices inside the neighbourhood are weighted nonempty independent sets of an induced subgraph. Let $c_j$ count its independent $j$-sets. The extension bound gives $(j+1)c_{j+1}\le E_jc_j$. Hence $c_j/h_j$ is nonincreasing where $h_j>0$, and $c_j=0$ wherever $h_j=0$. The conditional expected number chosen in the neighbourhood, given at least one, is therefore at most $L(t)/H(t)$. Indeed, reweighting the probabilities proportional to $h_jt^{j-1}$ by a nonincreasing function of $j$ can only decrease their mean.
+
+Write $Z(t)=\sum_j i_j(A)t^j$ and $\alpha=\mathbb E|I|/q$. For a uniform vertex, the probability of an empty neighbourhood in $I$ is $(1+t)\alpha/t$, by toggling the vertex itself. The expected number chosen in the neighbourhood is $d\alpha$, so
+\[
+ d\alpha\le\frac{L(t)}{H(t)}\left(1-\frac{1+t}{t}\alpha\right),
+ \qquad
+ \frac{Z'(t)}{qZ(t)}=\frac{\alpha}{t}\le F(t).
+\]
+Integrating bounds $Z(y)$ by the numerator of the lemma. For $r$ disjoint translates at least $ar$ possible next columns are excluded, by inspecting the position of one fixed element of $A$. Thus $(r+1)i_{r+1}(A)\le(q-ar)i_r(A)$. The nine terms of $Z(y)$ with indices $k-8,\ldots,k$ give the claimed denominator by iteration.
+\end{proof}
+
+Return to the polygon on $q$ finite letters. Multiplying the finite labels by two makes each finite column a translate of the finite rows, provided no diagonal entry has been removed. For $a=4,5$ put
+\[
+ S_{a,j}=\sum_{\substack{A\subset\Z/q\Z\\ |A|=a}} i_{b-j}(A),
+ \qquad W_j=S_{5,j}+S_{5,j+1}+S_{4,j}.
+\]
+The term $S_{5,j+1}$ allows for an extra column $\infty$ when all five rows are finite. The term $S_{4,j}$ is for a row $\infty$, ignoring all constraints from this row. In particular we may use the bound $PW_0$ in the odd case and for the first configuration of Lemma~\ref{lem:groups} in the even case.
+
+In the even common-letter case fix the common column in five ways and discard it before counting the rest. In the disjoint case with a deletion, if $\infty$ is a column, fix it and choose the other endpoint in five ways. If $\infty$ is a row, all four finite rows remain intact, and there are at most $b$ ways to select the column of the deleted edge after choosing the columns. Thus in the even case the union bound is
+\[
+ P\left(W_0+5\frac{2m+1}{3}W_1+5S_{5,1}+bS_{4,0}\right).
+\]
+
+We give the details of the small computations for these bounds. The degree $d$ is twice the number of distinct nonzero differences up to sign. The program \texttt{rectangles\_degrees.cpp} counts the sets of each degree. Translate the first entry to zero, then group the possible second entries $z$ by $g=\gcd(z,q)$. They give the same distribution as second entry $g$ by multiplying by a unit. Indeed one can lift the inverse of $z/g$ modulo $q/g$ to a unit modulo $q$ by the Chinese remainder theorem. The third and fourth entries are taken in increasing order. For a fifth entry $w$, all four new differences are distinct up to sign and new unless
+\[
+ w=(u+v)/2\quad(u\ne v),\qquad\text{or}\qquad
+ w=u+v-t\quad(t\ne u,v)
+\]
+for earlier entries, allowing $u=v$ in the second formula. Check these at most thirty exceptional values directly. After weighting the second entry by its multiplicity, multiply the counts by $2q/a!$ to count unordered sets.
+
+The program \texttt{rectangles\_bounds.py} uses Lemma~\ref{lem:columnpack} for $k=b-j$ with $1000y$ given by the following entries minus $8j$.
+\[
+ \begin{array}{c|rrrrrrrrr}
+ d &4&6&8&10&12&14&16&18&20\\ \hline
+ a=4&84&100&116&132&158\\
+ a=5&84&100&116&130&142&154&172&192&218
+ \end{array}
+\]
+On each interval of length $1/50000$ use the right endpoint in the numerator of $F$ and the left endpoint in its denominator, valid by nonnegative coefficients. Round each contribution to the integral upwards to a multiple of $10^{-15}$. For the resulting upper bound $z<1$ on the integral use
+\[
+ \exp z\le\sum_{\ell=0}^7\frac{z^\ell}{\ell!}+
+             \frac{z^8}{8!\,(1-z/9)}.
+\]
+Round this up to a multiple of $10^{-12}$ and take the $q$th power. All comparisons are rational. The largest resulting upper bounds are less than $679/1000$ in the thirteen odd cases and $748/1000$ in the fourteen even cases. Thus a suitable grouping exists in each.
+
+\subsection{Finite starters and binary elimination}
+
+It remains to treat odd $5\le b\le29$ and even $6\le b\le36$. Put $q=5b$ for odd $b$ and $q=5b-1$ for even $b$. The file \texttt{rectangles\_starters.txt} gives a line
+\[
+ b,\ u,\ s_1,\ldots,s_{(q-1)/2}
+\]
+for each case. On $\Z/q\Z\cup\{\infty\}$ use the matching of label $c$ below.
+\[
+ \{c,\infty\},\qquad \{c+s_i,c+s_i+i\}\qquad(1\le i\le(q-1)/2).
+\]
+The program \texttt{rectangles\_check.cpp} checks that these matchings partition the edges, and that translation and multiplication by the unit $u$ on finite letters induce the same maps on labels. For odd $b$ fill in the finite diagonal as in Lemma~\ref{lem:oddgroups}. For even $b$ use Lemma~\ref{lem:groups} with $r=1$ and $h=\infty$.
+
+In the five-element set $A$ there are four or five finite letters. Over the images obtained by multiplying them by powers of $u$, choose one with a largest possible cyclic gap, then translate so this gap ends at zero. The program generates all increasing lists of finite letters starting at zero for which each successive gap is at most the closing gap. It retains a list if no multiplicative image has a larger gap. Ties are allowed. Include $\infty$ in $A$ when the list has length four.
+
+For each possible column $y$ put its set of labels on the rows $A$ into an incidence vector $D_y$ over $\mathbb F_2$. For odd $b$ keep the diagonal entries. If $\infty\in A$ omit all columns in $A$, since a repeated finite letter $y$ would give equal entries on rows $y$ and $\infty$. For even $b$ omit the diagonal entries but keep all columns. Let $D$ be the resulting matrix and $z$ the indicator of a possible column side $B$ of size $b$. The following are necessary conditions.
+\begin{itemize}
+\item For odd $b$, $Dz=\mathbf1$.
+\item For even $b$ with a common letter, $Dz=\mathbf1$ and $|A\cap B|=1$.
+\item For even $b$ with disjoint sides, deleting an edge $c\infty$ must leave all $q$ labels once. Hence $Dz=\mathbf1+e_c$, where $e_c$ is the coordinate vector of $c$. If $\infty\in A$, try each finite $c\notin A$ and require $c\in B$. Otherwise try each $c\in A$ and require $\infty\in B$.
+\end{itemize}
+There are only $m-1$ labels in the even quotient, so the first configuration of Lemma~\ref{lem:groups} is impossible. All listed tests are necessary since each retained column has distinct entries.
+
+The program inserts the columns in increasing order, reducing by the least nonzero pivot and recording the corresponding combinations of columns. A reduction to zero gives a kernel vector containing the new column and only earlier columns. These vectors form a basis of the kernel. For each target the same reduction either proves inconsistency or gives a particular solution. Adding every combination of the kernel basis enumerates all solutions. The program checks the weight and letter restrictions above. No solution passes, completing the proof of Theorem~\ref{thm:rectangles}.
+
+\section{Larger unequal sides}\label{sec:wide}
+
+\begin{theorem}[Computer-assisted]\label{thm:wide}
+For $6\le a\le b$, the complete bipartite graph $K_{a,b}$ fails the balanced rainbow property.
+\end{theorem}
+
+For clarity we include the tail argument, even in ranges already covered by \cite{II}. For the intermediate range we bound an average over the difference sets of the rows. This avoids tabulating difference sets of size up to ten in a group with several hundred elements.
+
+\subsection{Tail estimates}
+
+Write $m=ab$, $N=3m$, $q=N-1+(m\bmod 2)$ and set
+\[
+  P=\frac{3^m}{\binom Nm},\qquad
+  T=P\binom Na a^b\binom{3b}b,\qquad
+  U=T\frac{2m+16}9 .
+\]
+Use the polygon construction and grouping of Section~\ref{sec:rectangles}, with $a$ rows in place of five. Each new column after $j$ full columns has at most $N-aj$ choices. Fixing a first column with one omission in the even case leaves the same bounds since $q-(a-1)=N-a$. Thus fixing a first column gives a factor $b/N=1/(3a)$ in the bound for unordered column sets. For odd $m$ the union bound is
+\[
+ T\left(1+\frac1{3a}+\frac a{N-a+1}\right).
+\]
+Here the extra terms allow for an infinite column and an infinite row. For even $m$ the first configuration costs at most $T$. A shared letter has $a$ choices and the probability multiplier for $m-1$ distinct colours is $(2m+1)/3$. This gives at most $T(2m+1)/9$. A deletion at the infinite column has $a$ choices, and for an infinite row there are at most $N$ choices but only the fraction $a/N$ of row sets. Both cost at most $T/3$ each. Thus $U$ bounds the full probability in either parity.
+
+The columns in the following table specify the start of the intermediate and tail arguments. The last row uses a separate estimate for $(11,11)$.
+\[
+\begin{array}{c|rrrrrr}
+ a &6&7&8&9&10&11\\\hline
+ \text{intermediate start}&21&15&13&11&11&-\\
+ \text{tail start}&31&22&17&15&13&12
+\end{array}
+\]
+The bound $U$ is below one at the indicated tail starts and at $(12,12)$. For $(11,11)$ the displayed odd bound is below one. These rational comparisons are included in \texttt{wide\_bounds.py}.
+
+Indeed $13/2<R(t)<27/4$ for $t\ge36$, with $R$ as in Section~\ref{sec:rectangles}. On increasing $b$ by one, the ratio of successive values of $U$ is at most
+\[
+ \left(1+\frac{3}{3b-1}\right)^{a+1} a\frac{27}4
+          \left(\frac6{13}\right)^a.
+\]
+For $a=6$, $b\ge31$, the first factor is below two. For $b\ge a\ge7$ it is at most $\exp(6/5)<4$. These bounds give a ratio below one, since $a(6/13)^a$ decreases. At fixed $b\ge a+1$, $a\ge12$, increasing $a$ by one changes the binomial coefficient $\binom{3ab}a$ by a factor at most
+\[
+ 3b\left(1+\frac{3b}{a(3b-1)}\right)^a < 12b .
+\]
+The factor $a^b$ increases by at most $(13/12)^b$ and the linear factor by less than two. The resulting ratio is at most $24b\,2^{-b}<1$. This proves the tail estimate by first increasing $b$, then $a$.
+
+\subsection{Intermediate estimates by exposing the rows}
+
+Use $S_{\ell,j}$ and $W_j$ from Section~\ref{sec:rectangles} with sizes $\ell=a,a-1$ and
+\[
+ W_j=S_{a,j}+S_{a,j+1}+S_{a-1,j}.
+\]
+The odd bound is $PW_0$. For even $m$ we use
+\begin{equation}\label{eq:sharper}
+ P\left(W_0+aW_1+\frac{2m+1}{3}S_{a-1,1}+a S_{a,1}+b S_{a-1,0}\right).
+\end{equation}
+The improvement comes from the shared letter. If it is finite, its internal edge has colour $*$, so the remaining labels must receive all the ordinary colours. This costs $P$ per choice, with at most $aW_1$ choices after setting aside the shared column. If the letter is $\infty$, omit both its row and its column. There are at most $S_{a-1,1}$ possibilities and we allow any $m-1$ distinct colours. The two deletion terms are unchanged apart from replacing five by $a$.
+
+Here is a short recursion to bound the sums $S_{\ell,j}$. Fix $k=b-j$ and expose an ordered sample of $\ell$ distinct residues, uniformly without replacement. After $u$ entries let $d$ be the number of nonzero differences. On exposing the next entry the new degree is
+\[
+ d'=d+2(u-z), \qquad 0\le z\le u,\qquad d'\ge u .
+\]
+The loss $z$ counts new differences up to sign that were already present or are repetitions. The last inequality follows by taking differences from any fixed member of the enlarged set. Given the full sample so far,
+\begin{equation}\label{eq:meanloss}
+ \mathbb E z \ \le\ \frac{u(d-u+1)+\binom u2}{q-u}.
+\end{equation}
+Indeed, for each old entry $x$ exactly $d$ translates of it have an old nonzero difference from $x$, of which $u-1$ are other old entries. Among the still available choices, a repetition up to sign between the new differences to $x$ and $y$ forces the unique midpoint $(x+y)/2$. Summing these bounds proves \eqref{eq:meanloss} even if an old difference is met several times.
+
+At $u=\ell$ bound the number of independent $k$-sets by the minimum of
+\[
+ \frac{\prod_{i=0}^{k-1}(q-\ell i)}{k!}
+\]
+and the forty estimates from Lemma~\ref{lem:columnpack} at $y=1/100,2/100,\ldots,40/100$. The lemma's proof works for arbitrary $\ell\ge2$ in place of the row count, using $\min(8,k)$ terms after the first in the denominator. The product bound follows by exposing disjoint translates. Use the same rational quadrature and exponential estimates as in Section~\ref{sec:rectangles} and round upwards to integers.
+
+At an earlier state $(u,d)$ take the maximum expectation of the next bound over distributions on $z$ satisfying the displayed support and mean constraints. It suffices to check single atoms and mixtures of two atoms with equality in \eqref{eq:meanloss}. Indeed these include all extreme points of a simplex cut by one half-space. Rounding this maximum upwards gives a valid bound for every history at $(u,d)$, by backwards induction. Multiply the bound at $(1,0)$ by $\binom q\ell$ to bound $S_{\ell,j}$.
+
+For the 27 entries in the intermediate ranges the program \texttt{wide\_bounds.py} gives the following upper bounds on the full union estimates, grouped by smaller side and rounded upwards.
+\[
+ \begin{array}{c|rrrrr}
+ a&6&7&8&9&10\\\hline
+ \text{number of widths}&10&7&4&4&2\\
+ \text{upper bound times }10^4&6869&5230&7190&7364&784
+ \end{array}
+\]
+In each case there is a grouping avoiding all the required configurations.
+
+\subsection{The remaining unequal pairs}
+
+The squares are covered in Sections~\ref{sec:sixes}, \ref{sec:odd5} and~\ref{sec:planes}. There remain exactly 26 unequal pairs,
+\[
+  (6,7\ldots20),\quad (7,8\ldots14),\quad
+  (8,9\ldots12),\quad (9,10),
+\]
+where the dots include every integer in the interval. Use the matching construction and the binary test of Section~\ref{sec:rectangles}, with $q=ab$ for odd $ab$ and $q=ab-1$ for even $ab$. Each line of \texttt{wide\_starters.txt} begins with $a,b$ followed by the multiplier and the offsets. There are $a$ or $a-1$ finite rows. In the odd case both the diagonal and the extra letter follow Lemma~\ref{lem:oddgroups}. In the even case use Lemma~\ref{lem:groups} with $r=1$ and $h=\infty$.
+
+The program \texttt{wide\_check.cpp} uses the largest-gap
+normalization and the binary equations described in
+Section~\ref{sec:rectangles}. Two details reduce the cost.
+
+First, if a fifteenth independent kernel vector would be needed, the
+program switches to an exact cover of the labels. For a common letter,
+try each row as the short column and exclude the row letters from the
+remaining columns. For a deletion, fix the end of the edge opposite
+$\infty$ and hence the short column, and omit just the specified
+entry. The remaining columns again avoid the row letters. For an odd
+product there is no short column and we keep the admissible columns
+of the odd construction. With those choices fixed, the unused
+labels must be partitioned by full columns. Pick an unused label
+and branch over every available column containing it. Remove all
+columns meeting the chosen one. This recursion is exhaustive because
+every cover contains exactly one column on the picked label.
+
+Second, for $K_{9,10}$ the program tests simultaneous binary
+consistency before solving for the column set. In the 89-dimensional
+space of label vectors put
+\[
+  U=\operatorname{span}_{\mathbb F_2}\{D_y:y\text{ finite},\ y\notin A\},
+  \qquad \mathbf{j}=(1,\ldots,1).
+\]
+With nine finite rows a necessary condition is membership in $U$
+of at least one of the following 27 vectors as $x$ ranges over $A$,
+\[
+ \mathbf{j}+D_x,\qquad \mathbf{j}+D_x+D_\infty,\qquad
+ \mathbf{j}+e_x+D_\infty .
+\]
+These cover sharing without and with an infinite column, and deletion
+at the infinite column. When $\infty$ is a row, test
+$\mathbf{j}+D_x$ for $x\in A$ and $\mathbf{j}+e_c$ for finite $c\notin A$.
+In the last test we can ignore the requirement that $c$ be selected
+until the full check. We eliminate the coefficient matrix on the
+left with these possible right sides stored in parallel. Each zero
+row rules out the right sides with a one in that row. A surviving
+right side triggers the original full test.
+
+All 26 cases exclude the required projections. This completes
+Theorem~\ref{thm:wide}.
+
+\section{Bicliques with smaller side four}\label{sec:halves}
+
+\begin{theorem}[Computer-assisted]\label{thm:halves}
+For every $b\ge6$ and every even $d\ge16b^2-2$ there is a balanced $4b$-colouring of
+$K_{4bd+1}$ containing no rainbow $K_{4,b}$.
+\end{theorem}
+
+Call a one-factorization on $4b$ vertices with a distinguished vertex $h$ \emph{good} if it excludes the following two configurations on sets $A,B$ of sizes $4,b$.
+\begin{enumerate}
+\item The sets share one vertex and the $4b-1$ edges between different vertices across the sets have distinct labels.
+\item The sets are disjoint and deleting one edge across the sets incident to $h$ leaves $4b-1$ distinct labels.
+\end{enumerate}
+A good factorization suffices by Lemma~\ref{lem:groups} with $r=1$, since only $4b-1$ labels are available. We construct it by strong induction on $b$.
+
+\subsection{Base cases}
+
+For $6\le b\le62$ use $q=4b-1$ and $h=\infty$. The lines of \texttt{halves\_starters.txt} have the same format as in Section~\ref{sec:rectangles}, with matchings
+\[
+ \{c,\infty\},\quad \{c+s_i,c+s_i+i\}\qquad
+ (c\in\Z/q\Z,\ 1\le i\le(q-1)/2).
+\]
+The checks in \texttt{halves\_check.cpp} verify the edge partition and the translation and multiplier actions. The four-letter lists $A$ have three or four finite letters, normalized as in Section~\ref{sec:rectangles} by a largest cyclic gap over all multiplicative images. This leaves $217355$ lists without $\infty$ and $5965$ with it, including ties.
+
+Let $D_y$ be the binary incidence vector of the labels on the edges from $y$ to $A\setminus\{y\}$, and $z$ the indicator of $B$. In the first configuration $Dz=\mathbf1$ and $|A\cap B|=1$. In the second one $Dz=\mathbf1+e_c$, where $c\infty$ is the deleted edge. Require $A\cap B=\varnothing$ and either $\infty\in A$, $c\in B$, or $c\in A$, $\infty\in B$. For each consistent target, binary elimination and enumeration of the kernel as in Section~\ref{sec:rectangles} give all candidate vectors $z$. Of $12084388$ solutions tested, none satisfies the restrictions and has weight $b$.
+
+\subsection{The inductive step}
+
+Suppose $b\ge63$, put $n=2b$, $u=b-1$, and split the vertices into two sets $V_0,V_1$ of size $n$. Fix $h$ in one of them. Use the same $n-1$ internal labels for one-factorizations of both halves. If $b$ is even take good factorizations for $b/2$, using $h$ as the distinguished vertex in its half. If $b$ is odd take any one-factorizations. Relabel the factors in one half by a uniformly random permutation.
+
+Use a separate palette of $n$ labels between the halves. Put $Q=\Z/(n-1)\Z\cup\{\infty\}$. Define a symmetric Latin square $P$ on $Q$ by
+\[
+ P(x,x)=\diamond,\qquad P(x,\infty)=x\quad(x\ne\infty),
+ \qquad P(x,y)=(x+y)/2\quad(x,y\text{ finite and distinct}).
+\]
+The diagonal label $\diamond$ and the finite residues constitute the new palette. Choose independent uniform bijections $f_i:V_i\to Q$, independent also of the internal permutation. Label $xy$ with $P(f_0(x),f_1(y))$ for $x\in V_0$, $y\in V_1$. This completes the one-factorization.
+
+Write $A_i=A\cap V_i$, $B_i=B\cap V_i$. We may name the halves so that $p=|A_0|\le2$, and write $k=|B_0|$. Put $\delta=1$ for deletion of an edge between the halves, and $\delta=0$ otherwise. Since every label must occur after the omission,
+\[
+ p(b-k)+(4-p)k=n+\delta.
+\]
+If $p=0$, this forces $\delta=0$ and $k=b/2$. In particular $b$ is even. The sets $A_1,B_1$ would then realize one of the forbidden configurations in their own half.
+
+In each remaining case let $z\in B$ be the shared vertex or the endpoint in $B$ of the deleted edge. Fix $A$, $z$, and the deleted edge when applicable. Call the other elements of $B$ the free columns. The contribution of a column $y\in V_i$ consists of its internal labels against $A_i$ and its labels against $A_{1-i}$ between the halves. If the internal contributions give $c$ distinct labels in one half and $n-1-c$ in the other, the probability of complementarity is $1/\binom{n-1}c$. Otherwise the probability of success is zero. For the labels between halves we condition on all the images of $A$ and $z$. The images of fixed sets of free columns are independent uniform subsets of the unused addresses in their respective halves.
+
+\subsection{One row against three}
+
+If $p=1$, then $k=\lceil b/2\rceil$ and $\delta=b\bmod 2$. For $z\in V_e$ put
+\[
+ r=k-1+e,\qquad t=u-r,\qquad
+ G(j)=\frac{\prod_{i=0}^{j-1}(n-3i)}{j!}.
+\]
+There are $r,t$ free columns in the two halves in order. The number of choices of $j$ columns giving disjoint triples of labels against three fixed rows is at most $G(j)$. Indeed after $i$ choices, inspecting just one row rules out all $3i$ labels already used. For internal labels this uses only columns outside the three rows, and the bound $n-3i$ allows an extra choice.
+
+For each orientation, the shared case allows at most $4n\binom n3$ choices of $A,z$. If the deleted edge starts at a row $h$, the fraction of $A$ containing $h$ is at most $3/n$, and there are at most $n$ choices of $z$ since $\delta$ determines its half. If $z=h$, at most three rows are possible for the same reason. Including both orientations gives at most $20n\binom n3$ initial choices in total.
+
+For internal labels, there are at most $\binom{n-1}r G(t)$ choices of free columns having no repetition within either half. The singleton row contributes $c$ internal labels with $r\le c\le k<(n-1)/2$. Hence $\binom{n-1}r/\binom{n-1}c\le1$. Between halves, expose first the images of the $r$ free columns in $V_0$. At most $G(r)$ choices give disjoint triples. The other $t$ images must now cover a prescribed set of labels against the singleton row, so there is at most one choice. The numbers of unused addresses are at least $n-2,n-4$, respectively. The union bound for this case is
+\[
+ B_1=20n\binom n3
+ \max_{e\in\{0,1\}}\frac{G(r)G(t)}{\binom{n-2}r\binom{n-4}t}.
+\]
+
+\subsection{Two rows against two}
+
+If $p=2$, then $\delta=0$. Now name the halves so that $z\in V_0$, and put
+\[
+ r=k-1,\qquad t=b-k,\qquad x=\min(r,t),\qquad v=\max(r,t).
+\]
+Thus $r+t=u$. Write $S=\binom n2$. For the shared case there are $4S^2$ choices of the two row pairs and the shared letter. For deletion the half is fixed by $h$. In that half there are $(n-1)(n-2)$ choices of row pair and column when $h$ is a row, or $2\binom{n-1}2$ choices of row pair and deleted edge when $h=z$. The other row pair has $S$ choices. This gives at most $8S^2$ initial choices overall for each $r$.
+
+For a pair of rows in either half, each internal column outside the rows gives two labels. The label of the edge joining the rows never occurs, and all others occur twice each. Thus after $i$ disjoint pairs, at most $n-2-2i$ columns remain available by counting incidences with unused labels. Ignoring the column $z$ for this upper bound, there are at most $U(r)U(t)$ choices, where
+\[
+ U(j)=2^j\binom uj .
+\]
+The internal contribution in the half of $z$ is $2r+1$ labels. The probability of internal complementarity is at most $1/\binom{n-1}{2r+1}$.
+
+Between halves, a pair of rows of $P$ gives a loopless multigraph on the $n$ labels. Each column gives an edge joining its two labels and every label has degree two. Thus the number of ways to select $j$ disjoint pairs is at most $V(j)=2^j\binom bj$ by the same incidence argument. Expose the images of the $x$ free columns on the smaller side first, breaking ties in a fixed way. Their pairs must be disjoint, an event of conditional probability at most
+\[
+ \min\left(1,\frac{V(x)}{\binom{n-3}x}\right).
+\]
+The other $v$ images must supply a perfect matching on a prescribed set of $2v$ remaining labels. This also takes account of the fixed contribution of $z$ between the halves.
+
+We bound the number of these perfect matchings uniformly over the prescribed set. A path component of the induced multigraph allows at most one choice, an even cycle at most two, and an odd cycle none. A pair of parallel edges counts as a cycle of length two.
+\begin{itemize}
+\item For distinct finite rows $a,d$, the columns $a,d$ form a cycle of length two on $\diamond$ and $c=(a+d)/2$. The remaining graph is obtained from the cycles of step $(d-a)/2$ on the finite residues by replacing the path $a,c,d$ with the edge $a,d$ contributed by column $\infty$. The original cycles all have odd length, so there are at most two even cycles including the one on $\diamond,c$. This gives at most four matchings.
+\item For rows $\infty,a$ the columns $\infty,a$ give parallel edges on $\diamond,a$. After subtracting $a$, the other cycles are those of $y\mapsto y/2$ on the nonzero residues. A cycle of length two requires $3y=0$, hence there is at most one such additional cycle.
+\end{itemize}
+In either case at most two cycles have length two. All other even cycles have length at least four, so the number of matchings is at most $2^{\lfloor v/2\rfloor+1}$. The pair of row addresses governing these $v$ columns includes $\infty$ with probability $2/n=1/b$. Since the first conditional bound is uniform and the matching bound holds for every prescribed set, averaging over the row addresses gives an upper bound
+\[
+ \frac{M(v)}{\binom{n-3}v},\qquad
+ M(v)=\min\left(2^{\lfloor v/2\rfloor+1},4+\frac{2^{\lfloor v/2\rfloor+1}}b\right)
+\]
+for the second factor in the joint probability. The resulting union bound is
+\[
+ B_2=8\binom n2^2\sum_{r+t=u}
+ \frac{U(r)U(t)}{\binom{n-1}{2r+1}}
+ \min\left(1,\frac{V(x)}{\binom{n-3}x}\right)
+ \frac{M(v)}{\binom{n-3}v}.
+\]
+
+\subsection{Checking the bounds}
+
+For $63\le b<200$ the rational calculation in \texttt{halves\_bounds.py} gives $B_1+B_2<99/100$, with the largest sum at $b=63$. For $b\ge200$ and the indices $j=r,t$ occurring in $B_1$, $j\le(b+1)/2$. For $0\le d\le4$ we have
+\[
+ \frac{G(j)}{\binom{n-d}j}
+ \le 2^d\prod_{i<j}\left(1-\frac{2i}{n-i}\right)
+ \le 2^d\exp(-j(j-1)/n).
+\]
+Here $\binom nj/\binom{n-d}j\le2^d$ by taking successive ratios. Since
+$(r(r-1)+t(t-1))/n\ge (u^2/2-u)/n\ge b/4-1$, this gives
+\[
+ B_1\le20480\,b^4\,2^{1-b/4}.
+\]
+
+For $B_2$ use $\binom{2u+1}{2r+1}\ge\binom ur^2$ by including one fixed element and choosing $r$ from each of two $u$-sets. Thus its first fraction is at most $2^u$. The sequence $2^{v/2+1}/\binom{2u-1}v$ is log-convex, so its maximum for $\lceil u/2\rceil\le v\le u$ is at an endpoint. With $\ell=\lfloor u/2\rfloor$,
+\[
+ \binom{2u-1}{\lceil u/2\rceil}
+ \ge \binom{4\ell-1}\ell
+ =\frac34\binom{4\ell}\ell
+ \ge \frac{3(256/27)^\ell}{4(4\ell+1)}
+ \ge \frac{3^u}{4(2u+1)},\qquad
+ \binom{2u-1}u\ge\frac{4^u}{2(2u+1)}.
+\]
+The two binomial estimates use the largest mass in the binomial distributions with parameters $(4\ell,1/4)$ and $(2u,1/2)$ respectively. Using $2^{5/4}/3<4/5$ and $2^{3/2}/4<4/5$ at the two endpoints gives
+\[
+ \frac{2^{u+v/2+1}}{\binom{2u-1}v}\le10(2u+1)(4/5)^u,
+ \qquad B_2\le640\,b^6(4/5)^{b-1}.
+\]
+The displayed bounds for $B_1,B_2$ sum to less than $61/1000$ at $b=200$ and both decrease thereafter by successive ratios. This proves that a good factorization exists, completing the induction and the proof of Theorem~\ref{thm:halves}.
+
+\section{Bicliques with smaller side three}\label{sec:tripleside}
+
+A block construction gives an explicit general bound whenever the smaller side has an odd prime divisor. A small number of cyclic starters will then give a much lower threshold for the side of size three.
+
+\begin{theorem}\label{thm:binarygroups}
+Suppose $a,b\ge2$ and some odd prime $p$ divides $a$. Set $m=ab$, $M=m+(m\bmod 2)$ and $r=2^{a+1}$. If there is a positive integer $h$ with
+\[
+             (r-1)h<M\le rh,\qquad p\nmid h ,
+\]
+then $K_{a,b}$ fails the balanced rainbow property. In particular this holds whenever $M>2r(r-1)$. For odd $m$ the examples exist at every admissible order.
+\end{theorem}
+
+\begin{proof}
+Put $s=rh-M$, so $0\le s<h$ and $s$ is even. We construct a one-factorization on $M$ vertices. Index the groups by $V=\mathbb F_2^{a+1}$ and fix $u\in V\setminus\{0\}$. Every group has $h$ vertices except group zero, which has $h-s$. Pair group $i$ with group $i+u$. Each pair of groups is called a block. For each $v\in V\setminus\{0,u\}$ use a palette $P_v$ of $h$ labels. A separate palette $P_*$ has $2h-s-1$ labels.
+
+\paragraph{Choosing deleted coordinates.}
+Give the vertices of each group coordinates in $\Z/h\Z$, omitting $s$ coordinates in group zero. The omitted set $S$ can be paired so that the pairs have different nonzero differences up to sign and none has order two. For odd $h$ take $s/2$ of the pairs $\{i,-i\}$ for $1\le i\le(h-1)/2$. For $h=2k$ use $s/2$ pairs from the following list, one for each $1\le d<k$.
+\[
+  \{j,2k-j\}\quad(d=2j),\qquad
+  \{k-j,k+1+j\}\quad(d=2j+1).
+\]
+The two types are disjoint, occupying the regions near zero and near $k$ respectively. The list has $k-1$ pairs, which suffices since $s<h$ is even.
+
+\paragraph{Factoring the edges.}
+On an edge between different blocks, with group indices $i,j$ and coordinates $x,y$, give the edge label $x+y$ in $P_{i+j}$. At a vertex $x$ of group $i\notin\{0,u\}$ the missing labels from these palettes are exactly $x+S$ in $P_i$. For each omitted pair $\{y,z\}$ and each $c\in\Z/h\Z$, join $c-y$ to $c-z$ inside group $i$ with label $c$ in $P_i$. The difference conditions ensure no edge is repeated. These edges supply precisely the missing labels. Every vertex of the block of groups $0,u$ already sees every label in the palettes $P_v$.
+
+Use $P_*$ for all remaining edges inside blocks. The block of $0,u$ is a complete graph on $2h-s$ vertices and thus has the required one-factorization. For each other block the remaining graph consists of a full $K_{h,h}$ between its groups and identical graphs within the two groups. Each internal graph contains all edges of each unused cyclic distance. Distance $h/2$, if present, gives one perfect matching within the two groups taken together. Every distance $0<d<h/2$ gives a union of cycles. Assign each such unused distance a different perfect matching $x\mapsto x+t$ between the groups. It pairs each cycle of distance $d$ with its translate in the other group. Two corresponding cycles and these joining edges split into three perfect matchings. Indeed remove a corresponding edge from each cycle and join the two paths at both ends by their matching edges. This makes an even Hamilton cycle, whose complement in the cubic graph is a perfect matching. The remaining shifts between groups already give perfect matchings. This factors the residual graph of degree $2h-s-1$, as required.
+
+\paragraph{An untouched coset.}
+Distinguish a vertex $\infty$ of group zero. For odd $m$ apply Lemma~\ref{lem:oddgroups} after naming each label by the vertex joined to $\infty$ in that factor. For even $m$ apply Lemma~\ref{lem:groups} with parameter $1$ and distinguished vertex $\infty$. There are only $m-1$ labels in the even quotient, so a successful projection must use all of them after omitting a shared entry or deleting an edge incident to $\infty$. In the odd case a diagonal entry at a finite vertex has the label of its edge to $\infty$.
+
+Suppose a projection exists, with row group indices $g_1,\dots,g_a$. Put
+\[
+ W=\langle g_i+g_1:1\le i\le a\rangle\le V .
+\]
+There are at least four cosets of $W$. A column in group $j$ has all its nominal sums of group indices in the coset $j+g_1+W$. Set aside the cosets
+\[
+                    W,\qquad u+W,\qquad g_1+W .
+\]
+Indeed an edge within a block has nominal sum $0$ or $u$. Its actual label lies in $P_*$ or in the palette indexed by its row group, accounting for the third coset. A diagonal entry in the odd case also only uses these palettes, and a shared omission in the even case has nominal sum zero.
+
+If the deleted edge has $\infty$ in the column part, its nominal sum is in $g_1+W$. If $\infty$ is a row, then $g_1\in W$ and only two cosets were set aside, so we may also set aside the coset of the deleted entry. In all cases at least one coset $D$ remains. All $h|W|$ labels in its palettes must occur once each. Every column contributes either $a$ or zero of them. This is impossible since $p\mid a$, $p\nmid h$ and $|W|$ is a power of two.
+
+Finally, take the least integer $h\ge M/r$ not divisible by $p$. Then $s<2r$ is even and $s\le2r-2$. If $M>2r(r-1)$ then $h\ge2r-1$, giving $s<h$.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{thm:tripleside}
+For $b=5$ and every $b\ge7$, $K_{3,b}$ fails the balanced rainbow property. There are examples at every admissible order for odd $b$ and at
+every sufficiently large admissible order for even $b$.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:binarygroups} with $r=16$, $p=3$. It covers $b=5$ with $h=1$ and every $b\ge161$. The case $b=5$ is also the elementary binary example of \cite{II}. For $7\le b\le160$ use the same test $15h<M\le16h$, $3\nmid h$. There remain 62 values, the largest being $140$.
+
+For those values the matchings in \texttt{tripleside\_starters.txt} have the same format as in Section~\ref{sec:rectangles}, with $q=3b$ for odd $b$ and $q=3b-1$ for even $b$. Use the same quotient lemmas and binary elimination, with three rows. There are two or three finite rows and the same largest-gap normalization applies. The checker \texttt{tripleside\_check.cpp} verifies the factorizations and symmetries and checks $31260$ lists without $\infty$ and $620$ with it. Among $3281098$ binary solutions none has the required weight and vertex conditions.
+For even $b$ every construction here uses $r=1$ in
+Lemma~\ref{lem:groups}, so the extension following that lemma gives
+every even degree at least $(3b)^2-2$. This proves the theorem.
+\end{proof}
+
+\section{Six columns by a count in four binary coordinates}
+\label{sec:three-six}
+
+\begin{theorem}\label{thm:three-six}
+For every even $d\ge30$, there is a balanced
+$18$-colouring of $K_{18d+1}$ with no rainbow $K_{3,6}$.
+\end{theorem}
+
+\begin{proof}
+Put $G=\mathbb F_2^4$ and $h=\lfloor 9d/8\rfloor+1$. Start with groups $V_x$ of
+size $h$ indexed by $x\in G$. For every pair of different groups $V_x,V_y$,
+colour a $d$-regular bipartite graph between them with colour $x+y$.
+Such a graph is the union of any $d$ cyclic shifts between the groups.
+Each vertex has degree $d$ in each of the fifteen nonzero colours.
+
+Remove $s=16h-18d-1$ vertices of $V_0$, leaving $18d+1$ vertices.
+Here $1\le s\le15<h$.
+For each $x\ne0$ and each removed vertex, put a perfect matching of
+colour $x$ on its $d$ former neighbours in $V_x$. These matchings can
+be chosen successively without a repeated edge. At any step the graph
+of available edges on the $d$ vertices has minimum degree at least
+$d-1-14\ge d/2$. Indeed, if a maximum matching there missed two vertices
+$u,v$, all their neighbours would be matched. Each matching edge could
+account for at most two incidences with $u,v$, since three would give
+an augmenting path. This would give $\deg u+\deg v\le d-2$.
+
+Thus every nonzero colour again has degree $d$ everywhere. The
+uncoloured graph is $3d$-regular, so it splits into three $d$-regular
+colours. To see this, orient each component around an Euler tour and
+split each vertex into an outgoing and an incoming copy. The resulting
+regular bipartite graph decomposes by Hall's theorem into perfect
+matchings, each giving a $2$-factor on identifying the copies. Take
+$d/2$ factors per new colour.
+
+Suppose a rainbow $K_{3,6}$ has row vertices in groups $g,g',g''$.
+Set $W=\langle g+g',g+g''\rangle$ and $w=|W|\in\{1,2,4\}$.
+For every coset $C$ of $W$ other than $W$ and $g+W$, consider the
+columns in groups $y$ with $g+y\in C$. These columns avoid the row
+groups, so every entry in them has colour in $C$ or one of the three
+new colours. Conversely all $w$ colours in $C$ must occur there,
+since a matching edge meeting a row has colour in $g+W$.
+The number of entries is a multiple of three. Hence the number of
+new colours used in these columns is at least the least nonnegative
+residue of $-w$ modulo three. Summing over the disjoint column sets
+requires at least $14\cdot2$, $6\cdot1$ or $2\cdot2$ new colours
+for $w=1,2,4$, respectively. Only three are available.
+\end{proof}
+
+\section{Bicliques with smaller side two}\label{sec:twoside}
+
+The signed differences in \cite{II} give the case $K_{2,6}$ and an infinite family based on prime squares. We vary the size of one group while preserving an obstruction on entire sets of labels. We construct arbitrarily large balanced graphs directly, so an edge within one group still has a restricted palette.
+
+\begin{theorem}\label{thm:signedgroups}
+Let $a\ge2$ be even, $b\ge2$ and $m=ab$. Put $r=p^k$ for an odd prime $p$ and a positive integer $k$ with $p^{k-a+1}\ge5$. Suppose some odd $h$ satisfies
+\[
+                        (r-1)h<2m+1\le rh .
+\]
+Then for every $d\ge1$ there is a balanced $m$-colouring of $K_{2md+1}$ containing no rainbow $K_{a,b}$.
+\end{theorem}
+
+\begin{proof}
+Put $s=rh-(2m+1)$ and $g=(h-s-1)/2$. Here $s$ is even and $0\le s<h$. Index the groups by $V=\mathbb F_p^k$. For each pair $[v]=\{v,-v\}$ of nonzero group indices use a palette $P_{[v]}$ of $h$ colours indexed by $\Z/h\Z$. Use a further palette $P_*$ of $g$ colours. This gives
+\[
+                 \frac{(r-1)h}{2}+g=m.
+\]
+Every group except group zero has $d$ vertices at each coordinate of $\Z/h\Z$. Choose $s/2$ distinct pairs $\{z,-z\}$ of nonzero coordinates and let $S$ be their union. In group zero omit $S$, keep one vertex at coordinate zero and keep $d$ vertices at each other coordinate. The group sizes are thus $hd$ except for one of size $2gd+1$. The total is $2md+1$.
+
+Between groups $i,j$ use the colour $x+y$ in $P_{[i-j]}$ on vertices at coordinates $x,y$. A vertex of group zero already has degree $2d$ in every such colour. At a vertex of group $i\ne0$ at coordinate $x$ the only deficits in these palettes are in $P_{[i]}$. They are $d$ at each colour of $x+S$ and $d-1$ at $x$.
+
+Inside group $i\ne0$ use colour $x$ in $P_{[i]}$ within each coordinate $x$. For each omitted pair $\{z,-z\}$ and each colour $c$ of $P_{[i]}$, use $c$ on all edges between coordinates $c-z$ and $c+z$. These are distinct pairs of coordinates because doubling is invertible modulo $h$. This fills exactly the stated deficits. Each of the $g$ remaining nonzero differences up to sign between coordinates now gives a spanning $2d$-regular graph in the group. Use one colour of $P_*$ for each. Within group zero, split the complete graph on $2gd+1$ vertices into $g$ spanning $2d$-regular graphs by grouping its nonzero differences up to sign in sets of $d$. This finishes the balanced colouring, including when $g=0$.
+
+For a proposed rainbow copy let the $a$ row vertices have group indices $i_1,\ldots,i_a$, with repetitions allowed. Put $W=\langle i_j-i_1:1\le j\le a\rangle$ in $V$. The quotient $V/W$ has at least five elements, so it has at least two pairs of opposite nonzero cosets. Fix one such pair $\{D,-D\}$ avoiding the coset of $i_1$. Its palettes contain exactly $h|W|$ colours, an odd number. A column in group $j$ contributes all $a$ edges to these palettes if $j-i_1\in D\cup(-D)$, and none otherwise. Indeed a within-group edge can use only $P_*$ or the palette of the row index, both outside the chosen palettes. Thus an even number of edges would have to cover each of the odd number of colours exactly once. This is impossible.
+\end{proof}
+
+\begin{theorem}[Computer-assisted]\label{thm:twoside}
+For $b=6$ and every $b\ge10$, $K_{2,b}$ fails the balanced rainbow property,
+with examples at every sufficiently large admissible order.
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{thm:signedgroups} with $r=25$ or $27$. This includes $b=6$ with $r=25$ and $h=1$. For $b\ge301$ take the least odd $h\ge(4b+1)/25$. Then $s=25h-(4b+1)<50$ and $h\ge49$, so $s<h$ since $s$ is even. For $10\le b\le300$, check the same condition with either value of $r$. There remain 92 cases, the largest $b=197$.
+
+In each remaining case take a one-factorization on $2b$ letters and apply Lemma~\ref{lem:groups} with parameter $1$. For rows $x,y$, put $c=L(x,y)$. Columns outside $\{x,y\}$ never use $c$, so disjoint sides cannot give all $2b-1$ labels even after a deletion. With a shared letter, its column supplies $c$. The $b-1$ other columns must contribute disjoint pairs covering every label except $c$.
+
+The pairs $\{L(x,z),L(y,z)\}$ for $z\notin\{x,y\}$ form a loopless multigraph of degree two on the labels other than $c$. Each of its components is a cycle, allowing a parallel pair as a cycle of length two. An odd component rules out the required perfect matching. Equivalently, the permutation sending $L(x,z)$ to $L(y,z)$ must have an odd cycle to give this obstruction.
+
+The file \texttt{twoside\_starters.txt} gives a line $b,s_1,\ldots,s_{b-1}$ for each remaining width. On $\Z/(2b-1)\Z\cup\{\infty\}$ use matchings
+\[
+ \{c,\infty\},\qquad \{c+s_j,c+s_j+j\}\quad(1\le j<b).
+\]
+The program \texttt{twoside\_check.cpp} verifies the factorizations and tests the permutation for every unordered pair of rows, with $1913619$ pairs in total. Every test gives at least two odd cycles. The extension following Lemma~\ref{lem:groups}
+applies with $r=1$, giving every even degree at least $(2b)^2-2$.
+The signed group construction already works at every positive even
+degree. This proves the theorem.
+\end{proof}
+
+\section{Two rows and seven or eight columns}
+\label{sec:two-78}
+
+\begin{theorem}\label{thm:two-78}
+Let $b\in\{7,8\}$. For every even $d\ge 196$ there
+is a balanced $2b$-colouring of $K_{2bd+1}$ with no rainbow $K_{2,b}$.
+\end{theorem}
+
+\begin{proof}
+Put $G=\mathbb F_3^3$ and $h=\lfloor bd/14\rfloor+1$. For each nonzero $x\in G$
+take a group $V_x$ of size $h$. Write $[x]=\{x,-x\}$, and
+$U_{[x]}=V_x\cup V_{-x}$. Initially take $V_0$ of size $2h$.
+There are thirteen principal colours, indexed by the pairs $[x]$.
+
+Between $V_x,V_y$ with $[x]\ne[y]$ and $x,y\ne0$, use $d/2$ distinct
+cyclic shifts to give degree $d/2$ in colour $[x-y]$.
+Between $V_0$ and each $U_{[x]}$ take a $d$-regular bipartite
+graph of colour $[x]$, specified below. Every vertex now has degree
+$d$ in each principal colour. Indeed, for a vertex in $V_x$ with
+$x\ne0$ and a colour $[z]\ne[x]$, the two partner groups have
+indices $x\pm z$, both outside $\{0,x,-x\}$.
+
+Delete a set $S$ of $s=28h-2bd-1$ vertices of $V_0$, leaving $2bd+1$
+vertices. Here $1\le s\le27$. For each deleted vertex and each $[x]$,
+add a perfect matching of colour $[x]$ on its $d$ former neighbours
+in $U_{[x]}$. This restores every principal degree to $d$.
+
+For $b=7$ take any $d$ cyclic shifts between $V_0$ and $U_{[x]}$.
+Choose the repair matchings successively, since at each step the
+available graph on the $d$ vertices has minimum degree at least
+$d-1-26\ge d/2$, as in Theorem~\ref{thm:three-six}. The remaining
+edges give one free colour of degree $d$.
+
+For $b=8$ let $u=2h-d>d/7\ge28$. In each $U_{[x]}$ fix a set $D$
+of $d$ vertices and give each vertex of $S$ precisely $D$ as neighbours
+there. To complete the bipartite graph, the $d$ vertices in $D$ need
+$d-s$ more neighbours each, and the $u$ others need $d$ each. Assign
+these requests consecutively in cyclic order among the $2h-s$ remaining
+vertices of $V_0$. There is no repetition for any one requester since
+$2h-s>d$, and there are exactly $d(2h-s)$ requests.
+
+Both $d$ and $u$ are even and $s\le u-1<d$. Use $s$ perfect
+matchings of a one-factorization on $D$ for the repairs.
+For an extra colour $A$ take all edges from $D$ to $U_{[x]}\setminus D$
+and $d-u$ further perfect matchings on $D$. This gives degree $d$
+in colour $A$ on $U_{[x]}$. Give the same degree in colour $A$ inside
+the remaining $V_0$ using $d/2$ cyclic distances. The uncoloured graph
+is $2d$-regular and splits into two free colours of degree $d$ as in
+Theorem~\ref{thm:three-six}.
+
+Suppose a rainbow copy has its rows in groups $g,g'$. Put
+$W=\langle g-g'\rangle$. In $G/W$ there are at least four opposite
+pairs of nonzero cosets. Take any such pair $\{C,-C\}$ avoiding the
+coset of $g$. Consider the columns in groups $y$ with
+$y-g\in C\cup(-C)$. For either row index $x$ we have
+$y-x\in C\cup(-C)$ and $y\notin\{x,-x\}$. Thus each entry has
+principal colour $[x-y]$ or a free colour. Conversely the $|W|$ principal
+colours indexed by this coset pair must all occur there, since every
+principal edge has colour given by its difference, except possibly
+inside a set $U_{[x]}$, where its colour is $[x]$. Hence an even number
+of entries must include exactly $|W|$ principal ones, an odd number.
+Each of at least three disjoint column sets therefore needs a free
+colour. There are at most two.
+\end{proof}
+
+\section{Every sufficiently large admissible order for large bicliques}
+\label{sec:alllarge}
+
+\begin{theorem}\label{thm:alllarge}
+For each of the following ranges there is a balanced
+$m$-colouring of $K_{md+1}$ with no rainbow $K_{a,b}$, for every
+sufficiently large admissible order. Here $5\le a\le b$ and $m=ab$.
+\[
+ \begin{array}{c|rrrrrrrr}
+  a&5&6&7&8&9&10&11&\ge12\\\hline
+  b_{\min}&79&37&25&20&17&15&13&a
+ \end{array}
+\]
+In particular this holds whenever $a\ge5$ and $m\ge391$.
+\end{theorem}
+
+We adapt the grouping of Section~\ref{sec:rectangles}, allowing two
+exceptional entries. This removes the restriction that the target
+degree be a multiple of three.
+
+\subsection{An extension to arbitrary admissible degrees}
+
+Let $m\ge2$, $N=3m$ and $q=N-1+(m\bmod2)$. Take a one-factorization on
+$q$ finite letters and $\infty$. Distinguish a finite letter $h$.
+For even $m$ adjoin one dummy label and fill every diagonal entry with
+that label. For odd $m$ fill each finite diagonal entry with the label
+of its edge to $\infty$ and leave $\infty\infty$ undefined.
+Group the $N$ labels into $m$ triples, distinguishing as special
+the colour $*$ of entry $(h,h)$. Write $L$ for the array of colours.
+
+\begin{lemma}\label{lem:alllarge}
+Suppose $5\le a\le b$, $b\ge7$ and $ab=m$. For all sufficiently
+large admissible $md+1$ there is a balanced colouring of this order
+such that any rainbow $K_{a,b}$ implies a rectangle of $a$ distinct
+rows and $b$ distinct columns of $L$, with all entries defined, having
+the following properties.
+\begin{enumerate}
+\item At most one letter other than $h$ is common to the row and
+column sets.
+\item The entries are of distinct colours after discarding at most
+one entry of row $h$ and at most one entry of column $h$, if present.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $d=3t+\delta$, $0\le\delta\le2$, and put $\varepsilon=1$
+when $m$ is even and $0$ otherwise. Replace $h$ by a group $H$ of
+size $t+m\delta+\varepsilon$. For odd $m$ keep $\infty$ as a
+singleton $w$. Replace each other letter by a group of size $t$.
+This gives $md+1$ vertices. Initially use the array $L$, giving
+the special colour to all within-group edges in the even case.
+In particular $H$ has only special edges internally at either parity.
+
+For each ordinary colour $p$, the groups joined to $H$ by $p$ are
+three groups $X_{p,i}$ of size $t$, $1\le i\le3$. The groups joined
+to $H$ by $*$ are two groups $X_{*,1},X_{*,2}$ of size $t$ and
+possibly $w$. At a vertex outside $H$ originally joined to it by $p$,
+each other ordinary colour is short by $\delta$, and the special
+colour by $\delta+\varepsilon$. At a vertex originally joined to $H$
+by $*$, and also at each vertex of $H$, every ordinary colour is
+short by $\delta$. These counts follow by first taking $|H|=t$,
+when the ordinary degrees are $3t$ and the special degree is
+$3t-\varepsilon$, then enlarging $H$.
+
+\paragraph{Exchanges.}
+For each unordered pair of ordinary colours $p,c$ and each $i=1,2,3$,
+take $\delta$ vertices of $H$ and at each exchange the colours on
+all edges to $X_{p,i}$ and $X_{c,i}$. Do the same for $p,*$ with
+$i=1,2$. When $w$ is present, for each $p$ fix a member $v_p$ of
+$X_{p,3}$ and at $\delta$ vertices of $H$ exchange the colours on the
+two edges to $w$ and $v_p$. Use different vertices of $H$ for all
+these operations. Each exchange preserves the degrees at its centre.
+
+All deficits outside $H$ are now corrected except for the special
+colour. For each $p$, every member of $X_{p,1}$ and $X_{p,2}$ still
+needs $\varepsilon$ changes from $p$ to $*$ on its edges to $H$.
+Every member of $X_{p,3}$ except $v_p$ when present needs
+$\delta+\varepsilon$ such changes. The member $v_p$ needs none.
+This gives
+\[
+ K=(3\varepsilon+\delta)t-(1-\varepsilon)\delta
+\]
+requests for $p$. Moreover $K+\delta|H|$ is even. For even $m$ this
+follows from $d$ even, hence $t\equiv\delta\pmod2$, and for odd $m$
+from the parity of $\delta(2t+m\delta-1)$.
+
+\paragraph{Repairing these requests.}
+Use fresh vertices in $H$. For each $p$ split the requests into at
+most five lists, each coming from distinct members of one group,
+one list per required change. Put aside one request of each odd
+list. For a list of remaining length $2j$ take a simple graph with
+$j$ edges on a fresh set of $\lceil\sqrt t\rceil+2$ vertices of $H$.
+Assign each orientation of each edge to one of the $2j$ requests,
+bijectively. Change the edge from its requester to the tail of that
+orientation from $p$ to $*$, and give the edges of the simple graph
+colour $p$. At every vertex of $H$ the internal changes compensate
+exactly for the external changes.
+
+Pair the requests put aside for $p$ arbitrarily and use the same
+procedure with one fresh edge per pair. Its two distinct ends allow
+even two requests of a single member. If $K$ is odd, serve the last
+request at one further fresh vertex $u_p$, postponing the replacement
+of its lost $p$-edge. The number of vertices of $H$ used so far is
+$O_m(\sqrt t)$, so there is enough room. Write $J$ for the union
+of the internal repair graphs. Its components are monochromatic and
+its maximum degree is $O(\sqrt t)$. Let $F$ consist of $J$ together
+with all pairs among the vertices used for exchanges. Thus $F$ still
+has maximum degree $O_m(\sqrt t)$.
+
+\paragraph{The remaining internal degrees.}
+On $H$ give each ordinary colour $p$ one further graph of degree
+$\delta$ everywhere, except that $u_p$, when present, needs degree
+$\delta+1$. We can choose these graphs edge-disjoint, avoiding $F$,
+with their union $R$ containing no $4$-cycle. For completeness, first
+take the graphs separately. If $K$ is even take empty graphs, perfect
+matchings or Hamilton cycles as appropriate. If $K$ is odd, then
+$\delta=1$ and $|H|$ is odd. Take a two-edge path centred at $u_p$
+and a perfect matching on the remaining vertices.
+
+For the choice of graphs, first remove all overlaps with $F$ or
+between the graphs, then all $4$-cycles in $R$. Given an offending
+edge $uv$ in one of the graphs, choose an edge $xy$ of the same
+graph with both ends outside the distance-four balls of $u,v$ in
+the current union $R$ and outside their neighbourhoods in $F$.
+Only $O_m(\sqrt t)$ vertices are excluded. The graph of this colour
+has maximum degree two and at least $|H|/2$ edges when nonempty.
+Thus $xy$ exists for large $t$. Replace $uv,xy$ by $ux,vy$. This
+preserves the degrees and creates no overlap. In the cycle-removal
+stage no new $4$-cycle can contain just one added edge by the distance
+condition. One containing both would need the two removed edges or
+two other edges between the distant pairs. Both are impossible in
+the simple graph after removal. Each stage therefore terminates.
+Using these graphs completes every ordinary degree, and the total
+degree gives the special degree as well.
+
+\paragraph{Projections.}
+In a rainbow copy the vertices on either side outside $H$ project to
+distinct letters. Indeed, from any vertex to any given group other
+than $H$ the edges have a single colour, with only possible additional
+edges of colour $*$. Two common neighbours of a repeated letter would
+therefore each require a special edge.
+
+At any vertex in $H$, over any selected vertices of distinct letters
+outside $H$, the set of actual colours contains at most one colour
+outside the nominal set from $L$. An exchange transposes the colours
+of two groups, changing the set by at most one. For the individual
+exchange involving $w,v_p$ the same conclusion follows by considering
+which of these two vertices occur. At a repair vertex the only new
+external colour is $*$.
+
+Let $r,s$ count the vertices of the two sides in $H$. If $r\ge2$,
+two of these rows against the $b-s$ columns outside $H$ use at most
+$b-s+2$ colours by the preceding observation. Thus $b-s\le2$.
+Against the $s$ columns inside $H$ at most one column can use two
+edges of $R$, since $R$ has no $4$-cycle. At most two columns use
+edges of $J$, since at a given row all its incident edges of $J$ have
+the same colour. At most one further column uses $*$. Thus $s\le4$,
+contradicting $b\ge7$. We have $r\le1$. If $s\ge2$, the same argument
+on external vertices gives $a-r\le2$, impossible for $a\ge5$.
+
+Consequently both sides project injectively. Two common letters
+outside $H$ would repeat the label on the two cross edges between
+them. The singleton $w$, when present, cannot be common.
+
+On row $h$ outside column $h$, the actual colours are distinct and
+at most one is new. Thus discarding at most one nominal position
+leaves distinct colours belonging to this part of the actual row.
+The same applies on column $h$ outside row $h$. This suffices unless
+both are present and the actual internal colour differs from the
+nominal colour $*$. In this case at least one endpoint of the internal
+edge was not used for exchanges, since both $J$ and $R$ avoid all
+pairs of exchange vertices. Assume it is the row endpoint. If none
+of its external entries changed, discard the diagonal position as
+the omission from that row. Otherwise the only external change on
+that row is to $*$. Discard that position and keep the nominal $*$
+on the diagonal. The retained nominal colours are again distinct.
+\end{proof}
+
+\subsection{Counting the two exceptional positions}
+
+Use the polygon labels and group the $N$ labels uniformly into triples.
+Write $P=3^m/\binom Nm$. The probability that $m-j$ specified distinct
+labels receive distinct colours is
+\[
+  P c_j,\qquad c_j=\frac{\binom{2m+j}j}{3^j}.
+\]
+This follows by counting the $\binom mj3^{m-j}$ successful sets of
+labels. The formula includes the dummy label.
+
+Let $\alpha,\beta$ indicate whether $h$ occurs in the rows and columns,
+respectively. We may discard exactly $j=\alpha+\beta$ distinct positions
+with the restrictions in the lemma. If necessary add an arbitrary
+discard on the appropriate line. There are at most $b^\alpha a^\beta$
+choices for the positions in an ordered list of columns. With
+$N\le q+1\le N+1$ the number of row sets is at most
+$\binom{N+1}a(a/N)^\alpha$.
+
+When $\beta=1$ expose column $h$ first. After $i$ columns at least
+$ai-2$ distinct original labels have been exposed among the retained
+entries, or success is impossible. Inspect one row unaffected by
+either discard. In the even case every row is a permutation of all
+$N$ labels. In the odd case a finite row repeats just one label and
+contains all $N$ labels, and row $\infty$ uses the finite columns
+only. Thus there are at most $N-ai+3$ choices for the next column.
+Divide by $(b-\beta)!$ for the free ordering. With
+$G=a^b\binom{3b}b$ the resulting bound is
+\[
+ \frac{\prod_{i=\beta}^{b-1}(N-ai+3)}{(b-\beta)!}
+ \le G\left(\frac bN\right)^\beta\exp\left(\frac{3b}{2m}\right).
+\]
+Indeed $N-ai\ge2m$ and the product without the $+3$ gives the
+right-hand side without the exponential.
+
+Set $T=P\binom Na G$. Summing over $\alpha,\beta$ gives an upper
+bound for the full union probability of
+\[
+ 3 T \left(1+\frac23c_1+\frac19c_2\right) \le U=\frac{m^2}4 T,
+\]
+since $\binom{N+1}a/\binom Na\le3/2$, $\exp(3/(2a))<2$ and $m\ge25$.
+At the first widths of the theorem and at $(12,12)$, upper bounds
+for $1000U$, in order, are
+\[
+             704,\ 698,\ 716,\ 237,\ 110,\ 62,\ 305,\ 208.
+\]
+These are direct integer comparisons.
+
+For completeness let $R(t)=\binom{3t+3}{t+1}/\binom{3t}t$.
+As in Section~\ref{sec:rectangles}, $R(t)$ increases to $27/4$, with
+$R(36)>13/2$ and $R(395)>67/10$. For fixed $a$, increasing $b$ by
+one gives a ratio at most
+\[
+ \left(1+\frac3{3b-1}\right)^{a+2}a\frac{27}4
+             \left(\frac3{R(m)}\right)^a.
+\]
+For $a=5,6$ use respectively $b\ge79,37$ and the two lower bounds
+for $R(m)$, in reverse order. Both ratios are below one. For
+$b\ge a\ge7$ the first factor is at most $\exp(27/20)<4$, and
+$4\cdot7(27/4)(6/13)^7<1$ while $a(6/13)^a$ decreases. For
+$b\ge a+1$, $a\ge12$, increasing $a$ by one changes $\binom{3ab}a$
+by a factor at most
+$3b(1+3b/[a(3b-1)])^a<12b$. The quadratic prefactor increases by
+less than two and the remaining factors by at most
+$((13/12)(6/13))^b=2^{-b}$. Thus the ratio is below
+$24b\,2^{-b}<1$. This proves $U<1$ throughout the stated ranges,
+which proves the theorem.
+
+\section{Every sufficiently large admissible order for even products}
+\label{sec:even-all}
+
+\begin{theorem}[Computer-assisted]\label{thm:even-all}
+Let $5\le a\le b$ and $m=ab$ be even. For every sufficiently large
+even $d$ there is a balanced $m$-colouring of $K_{md+1}$ containing
+no rainbow $K_{a,b}$.
+\end{theorem}
+
+The bases with $r=1$ in the preceding sections and
+Theorem~\ref{thm:alllarge} leave just the following ranges.
+In each column restrict to even $ab$.
+\[
+\begin{array}{c|rrrrrrr}
+ a&5&6&7&8&9&10&11\\\hline
+ b_{\min}&38&21&15&13&11&11&11\\
+ b_{\max}&78&36&24&19&16&14&12
+\end{array}
+\]
+
+\paragraph{Grouping into pairs.}
+Take $q=2m-1$ and the polygon on $\Z/q\Z\cup\{\infty\}$.
+Adjoin a dummy label, group the $2m$ labels uniformly into pairs,
+and let the colour of the dummy be $*$. Choose $h$ uniformly among
+the $q$ finite letters, independently. This gives the quotient of
+Lemma~\ref{lem:groups} with $r=2$.
+
+Write $d=2t$. The lemma's construction works for large $t$ of
+either parity. Start with group sizes $t$, except $|V_h|=t+1$.
+For each ordinary colour $p$ there are two groups joined to $V_h$
+by $p$. Pool their $2t$ vertices and index them by the orientations
+of a graph with $t$ edges on a set $S_p\subset V_h$ of size
+$\lceil\sqrt{2t}\rceil+2$. Choose these sets disjointly, possible
+for large $t$. As in Section~\ref{sec:sixes}, recolour the edge
+from each indexed vertex to its tail by $*$ and the graph on $S_p$
+by $p$. This corrects the degrees. There is still at most one
+ordinary colour from a vertex to each group. An ordinary internal
+edge at $V_h$ sharing an endpoint with a changed edge has the
+latter's original colour. Hence the projection conclusions still
+hold. Recall also that if a shared letter is different from $h$,
+all $m-1$ other entries must have distinct ordinary colours.
+
+Put
+\[
+ P=\frac{2^m}{\binom{2m}m}, \qquad c=\frac{m+1}2.
+\]
+A fixed set of $m$ original labels receives distinct colours with
+probability $P$. For $m-1$ original labels the probability of distinct
+ordinary colours is $P$, and that of any distinct colours is $cP$.
+For $m$ distinct original labels the probability that some deletion
+leaves $m-1$ distinct ordinary colours is also $cP$. Indeed a fixed
+pairing has $2^{m-1}$ sets of size $m$ containing every colour once
+and $(m-1)2^{m-2}$ further successful sets with one ordinary colour
+repeated and the special colour absent. In the latter case the
+deletion must hit one of the repeated positions. For sets of size
+$m-1$ we have the same counts, first avoiding the special colour and
+then including it. Both denominators equal $\binom{2m}m/2$.
+
+\paragraph{Two counts with one exception.}
+Scale original labels by two, so finite entries are sums, the entry
+at $(x,\infty)$ is $2x$, and for counting only we also place $2x$
+at $(x,x)$. Let $E(l,k)$ count pairs of subsets $A,B$ of
+$\Z/q\Z$ of sizes $l,k$ with all $lk$ sums distinct, allowing
+intersections. This is symmetric in $l,k$ and is estimated as in
+Section~\ref{sec:wide}.
+
+The number of rectangles of these sizes with just one repeated sum
+of multiplicity two, all others distinct, is at most
+$q E(l,k-1)/2$. Delete either column containing the repeated sum.
+The columns differ since the entries in each column are distinct.
+The remaining rectangle and the deleted column index have at most
+$q E(l,k-1)$ choices and determine the original rectangle.
+
+The number with a marked $x\in A\cap B$ and distinct sums after
+omitting $(x,x)$ is bounded by
+\[
+ M(l,k)=E(l,k-1)+\frac{(l-1)k}{q}E(l,k).
+\]
+Indeed put $C=(B\setminus\{x\})-x$. Then $A+C$ has all sums
+distinct and its intersection with $A$ is contained in $\{x\}$.
+A nonempty intersection determines $x$. An empty intersection
+allows $l$ choices instead of one. In this case $C\cup\{0\}$ gives
+$k$ columns with all sums distinct, containing the column zero.
+Translation of the columns shows that the number of such pairs is
+$k E(l,k)/q$.
+
+\paragraph{All letters finite.}
+We bound the probability of a successful projection in units of $P$.
+Except for a shared $h$, some deletion from the formal rectangle
+must leave $m-1$ distinct ordinary colours. This includes the rainbow
+case by deleting the special colour. The necessary event depends
+only on the multiset of sums, so count just once per orbit under
+$(A,B)\mapsto(A+u,B-u)$, ignoring the original restrictions on
+intersections and the location of $h$. Each orbit has length $q$
+since $\gcd(a,q)=1$. For a rectangle with $m$ distinct sums the
+cost is $c$, and with one repeated sum the cost is one, since the
+remaining set of labels is determined. A shared $h$ is handled
+separately by marking that letter and allowing any $m-1$ distinct
+colours. Equality of the marked letter with $h$ costs a factor
+$1/q$. This gives in total
+\[
+ F=\frac c q E(a,b)+\frac12 E(a,b-1)+\frac c q M(a,b).
+\]
+
+\paragraph{One occurrence of infinity.}
+Put $\infty$ in the columns, leaving $l$ finite rows and $k$ finite
+columns, with $l(k+1)=m$. We claim a bound of
+\begin{align*}
+ I(l,k)={}&\frac{q-lk}{q}
+   \left(1+\frac{2(m-1)}q\right)E(l,k)
+   +\frac3q E(l,k)+2 E(l,k-1)\\
+ &+\left(1+\frac{c-1}q\right) M(l,k).
+\end{align*}
+First suppose the sides are disjoint. For all $m$ labels to be
+distinct, $A+B$ must avoid $2A$. Translating $B$ uniformly, even
+avoidance of one fixed member of $2A$ gives a fraction
+$(q-lk)/q$. In this case count a full rainbow with cost one.
+The other possibility has one repeated ordinary colour and no
+special colour, of cost $(m-1)/2$ before requiring $h$ to be an
+endpoint of one of the two repeated positions. Given the pairing
+there are at most four such finite endpoints, giving the first term.
+
+If an original label is repeated, there must be exactly one pair
+of equal positions, and $h$ must be incident to one of them.
+The remaining $m-1$ labels are determined and must receive distinct
+ordinary colours. A repetition between $2A$ and $A+B$ gives at
+most three finite endpoints, yielding the second term.
+A repetition inside $A+B$ gives at most four, yielding the third
+term by the deleted-column count. Repetitions within $2A$ are
+impossible since $q$ is odd.
+
+Finally, if a finite letter $x$ is shared, use $M(l,k)$ to count
+the choices, ignoring the extra column in this count. The required
+$m-1$ distinct colours must be ordinary unless $h=x$. This gives the
+last term. Transposing handles infinity in the rows.
+
+\paragraph{Two occurrences of infinity.}
+The shared letter differs from $h$, so $m-1$ distinct ordinary
+colours are needed. Omitting its row and column in the count
+gives cost at most $E(a-1,b-1)$.
+
+The full union probability is thus bounded by
+\[
+ P\left[F+I(a,b-1)+I(b,a-1)+E(a-1,b-1)\right].
+\]
+The script \texttt{even\_all.py} evaluates this expression using
+the recursion of Section~\ref{sec:wide} for each $E(l,k)$, with the
+smaller dimension first and quadrature mesh $1/10000$. The counts
+and rounded upper bounds for the maxima are
+\[
+\begin{array}{c|rrrrrrr}
+ a&5&6&7&8&9&10&11\\\hline
+ \text{number of widths}&21&16&5&7&3&4&1\\
+ 10000\text{ times maximum}&9399&2775&3100&9722&3613&3190&8
+\end{array}
+\]
+All are strictly below the threshold, so a pairing and a choice of
+$h$ excluding every projection exist. This proves
+Theorem~\ref{thm:even-all}.
+
+\section{Marked positions for odd products}
+\label{sec:odd-marked}
+
+\begin{lemma}[Computer-assisted]\label{lem:odd-marked}
+For each of the following odd widths there is a balanced
+$ab$-colouring of $K_{abd+1}$ containing no rainbow $K_{a,b}$
+for every sufficiently large integer $d$.
+\[
+ \begin{array}{c|rrrr}
+ a&5&7&9&11\\\hline
+ b_{\min}&47&19&13&11\\
+ b_{\max}&77&23&15&11
+ \end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:alllarge} with the polygon on $q=3ab$ finite
+letters and $\infty$. Choose $h$ uniformly among the finite letters,
+independently of the grouping. Keep the notation $P,c_j$ of
+Section~\ref{sec:alllarge}. Write $s,t$ for the indicators of
+$\infty$ in the rows and columns. They cannot both be one. Set
+$l=a-s$ and $k=b-t$. Count the possible rectangles and choices
+of discarded positions, averaged over $h$. In these counts we
+ignore the constraints on the entries containing $\infty$, but
+we allow a discard at such an entry.
+
+After multiplication by two, all finite entries, including the
+diagonal, are sums. Use $E(l,k)$ as in Section~\ref{sec:even-all},
+now with modulus $q$. The case where neither side contains $h$ costs
+at most $E(l,k)$ before multiplication by $P$.
+
+\paragraph{One side contains the distinguished letter.}
+Suppose this is the column side and mark the discarded row in
+column $h$. Allow exactly one discard, adding one if necessary.
+For finite row set $A$, translate all finite columns by $-h$ and
+write $C$ for the $k-1$ remaining columns other than zero.
+All sums in $A+C$ are distinct. Its intersection with $A$ has
+size at most one. A singleton forces the mark. An empty
+intersection allows $a$ choices. There are
+$(q-k+1)E(l,k-1)/q$ pairs with zero absent from $C$ and
+$k E(l,k)/q$ pairs allowing zero to be inserted with all sums
+distinct, by translation of the columns. Thus the bound is
+\[
+ M_a(l,k)=\frac{q-k+1}q E(l,k-1)+\frac{(a-1)k}q E(l,k).
+\]
+The bound when $h$ occurs in the rows only is $M_b(k,l)$.
+
+\paragraph{Both sides contain the distinguished letter.}
+Mark exactly one discarded position on row $h$ and one on column
+$h$, distinct from each other. If there are fewer discards, extend
+the list to two in this way. When the mark on row $h$ lies in
+column $\infty$ the preceding count gives $lt M_a(l,k)/q$.
+Indeed we may now require $h\in A$. After translating the columns
+by $-h$, the conditions for the preceding count are invariant under
+translating $A$ and the finite row mark together, giving a fraction
+$l/q$.
+
+For the other cases it is convenient to unfix column $h$. Let its
+new index be $w$, and let $x\in A$ denote the row corresponding to
+$h$. One recovers a rectangle aligned at $h$ by translating all
+finite columns by $x-w$ and taking $h=x$. This preserves equality
+relations among all sums, the only constraints used in the count.
+Every aligned choice has $q$ such representations, since $w$ is
+marked and arbitrary. Averaging over the designation of $h$ costs
+a further factor $1/q$. We thus divide the unaligned counts by $q^2$.
+
+First let the mark on row $x$ lie in a finite column $v\ne w$.
+Write $C$ for the other $k-2$ finite columns and fix $A,C$ with
+all sums distinct. Put $p=q-k+2$. Among the $p$ columns $u$ outside
+$C$ let $f$ count those with $A+u$ disjoint from $A+C$, and $g$
+those with intersection of size one. Columns with larger
+intersections have no admissible mark. A column of the second kind
+forces its row mark. A column of the first kind permits at most $l$
+marks in column $v$ and $a$ in column $w$, since only the latter
+mark is allowed to be at infinity.
+
+Let $K$ count ordered pairs of distinct columns of the first kind
+with disjoint translates. For other distinct pairs of the first
+kind, some two entries across the two columns agree. At least one
+of their positions must be marked, leaving at most $l+a-1$ choices
+of the two row marks. The count is bounded by
+\begin{align*}
+ g^2+(l+a)fg+(l+a-1)f^2+(l-1)(a-1)K
+ &\le p^2+(l+a-2)pf+(l-1)(a-1)K .
+\end{align*}
+Summing $f$ and $K$ over the pairs $A,C$ gives
+$(k-1)E(l,k-1)$ and $k(k-1)E(l,k)$ by marking the added columns.
+Hence the unaligned count for this case is bounded by
+\[
+ D=p^2 E(l,k-2)+(l+a-2)p(k-1) E(l,k-1)
+     +(l-1)(a-1)k(k-1)E(l,k).
+\]
+
+Finally let both marks be in column $w$. They are in two distinct
+rows $x,z$, with the first finite. There are $k-1$ other finite
+columns. When column $w$ is disjoint in labels from these, we allow
+$l(a-1)$ choices for the ordered marks. Otherwise some finite row
+is forced as one of the marks, giving at most $l+a-2$ choices.
+This gives an unaligned bound
+\[
+ D'=(l+a-2)(p-1)E(l,k-1)+(l-1)(a-2)k E(l,k).
+\]
+The full bound with $h$ on both sides, before the grouping
+probability, is therefore
+\[
+ V(a,b,s,t)=\frac{D+D'}{q^2}+\frac{lt}q M_a(l,k).
+\]
+
+\paragraph{Final bound.}
+Write
+\[
+ U(a,b,s,t)=E(l,k)+c_1\bigl(M_a(l,k)+M_b(k,l)\bigr)+c_2 V(a,b,s,t).
+\]
+The probability of a successful projection is bounded by
+\[
+ P\sum_{(s,t)\in\{(0,0),(1,0),(0,1)\}}
+       \min\bigl(U(a,b,s,t),U(b,a,t,s)\bigr).
+\]
+Indeed the two expressions count the same possibilities by
+transposition, and the $c_j$ allow any distinct colours after $j$
+discards. Using the same estimates for $E$ as in
+Section~\ref{sec:even-all}, the program \texttt{odd\_all.py} gives
+\[
+\begin{array}{c|rrrr}
+ a&5&7&9&11\\\hline
+ \text{number of widths}&16&3&2&1\\
+ 10000\text{ times maximum, rounded up}&9797&2325&9412&3389
+\end{array}
+\]
+Each bound is below one, proving the lemma.
+\end{proof}
+
+\section{Every sufficiently large admissible order for odd products}
+\label{sec:odd-all}
+
+\begin{theorem}[Computer-assisted]\label{thm:odd-all}
+Let $5\le a\le b$ and $ab$ be odd. For every sufficiently large
+integer $d$ there is a balanced $ab$-colouring of $K_{abd+1}$
+containing no rainbow $K_{a,b}$.
+\end{theorem}
+
+\begin{proof}
+Combine Theorem~\ref{thm:alllarge} and Lemma~\ref{lem:odd-marked}
+with the direct odd bases from Sections~\ref{sec:rectangles}
+and~\ref{sec:wide} and the squares of Section~\ref{sec:odd5}.
+In particular the file \texttt{rectangles\_starters.txt} includes
+the eight additional odd widths $31,33,\ldots,45$, tested exactly
+as for the smaller odd widths. Three cases remain. In each we
+use Lemma~\ref{lem:oddgroups}, giving examples for every $d\ge1$.
+
+The entries in \texttt{odd\_bases.txt} have the form
+$a,b,q,u,s_1,\ldots,s_{(q-1)/2}$. The first four entries are
+\[
+ \begin{array}{c|r|r|r}
+ a&b&q&u\\\hline
+ 7&15&35&13\\
+ 7&17&119&19\\
+ 9&11&33&1
+ \end{array}
+\]
+On $\Z/q\Z$ take the symmetric idempotent square $L$ of the indicated
+cyclic starter. Explicitly, $L(c+s_i,c+s_i+i)=c$ in either order,
+and $L(x,x)=x$. The program \texttt{odd\_bases.cpp} verifies the
+Latin property and compatibility with multiplication by $u$. For
+$(7,17)$ use this square directly. Normalize the finite rows by a
+largest cyclic gap over all powers of $u$ as in
+Section~\ref{sec:rectangles}.
+
+For $(7,15)$ and $(9,11)$ take the three-layer square on
+$\Z/q\Z\times\Z/3\Z$ given by
+\[
+ L'((x,i),(y,j))=
+ \begin{cases}
+ (L(x,y),i),&i=j,\\
+ (-x-y,-i-j),&i\ne j.
+ \end{cases}
+\]
+This is symmetric, Latin and idempotent by the same argument as for
+Theorem~\ref{thm:nines}. Each of the three squares is extended by a
+single $\infty$ as in Lemma~\ref{lem:oddgroups}.
+
+In the layered cases let $r_i,t_i$ be the row and column counts
+in layer $i$, and $e,v$ the indicators of $\infty$ in the rows
+and columns. Thus $ev=0$. Each layer of labels must occur $q$
+times. For $\{i,j,k\}=\{0,1,2\}$ this requires
+\[
+ (r_i+e)t_i+v r_i+r_jt_k+r_kt_j=q .
+\]
+For each row profile the program checks the possible $v$ and all
+nonnegative triples with sum $b-v$ against these three equations.
+It skips impossible profiles, and requires column $\infty$ when
+$v=0$ is impossible.
+
+A layer can be permuted with any other layer. Also, the maps
+\[
+ (x,i)\mapsto (u^g x+w_i,i),\qquad w_0+w_1+w_2=0,
+\]
+preserve the square up to the same maps on labels, fixing $\infty$.
+For any finite row subset in a layer, take as its key the least
+binary mask over translations and powers of $u$, using bit $x$
+for $x\in\{0,\ldots,q-1\}$. This key is invariant under the maps.
+Order the layers by decreasing row count, then by increasing key,
+allowing ties. In the first layer require the mask to equal its key.
+In the second require a least mask over translations only. Try every
+mask of the required size in the third layer. These normalizations
+are simultaneous since the common multiplier and the first two
+translations are free.
+
+For each resulting row set, a column contributes a set of $a$
+labels. When $\infty$ is a row, omit all columns in the row set as in
+Section~\ref{sec:rectangles}. Solve the binary system $Dz=\mathbf1$
+of that section by eliminating on the rows of the augmented matrix,
+using the least remaining column as pivot. If consistent with
+nullity at most eleven, back-substitute to obtain one solution
+and a kernel basis and check every affine solution for weight $b$.
+For larger nullity use exact cover. We also use exact cover when
+$\infty$ is a required column, first selecting it and deleting
+all columns meeting its labels. At each step choose an uncovered
+label and try each available column containing it. Remove every
+column meeting the chosen one and recurse on the remaining labels.
+
+The numbers of row lists after normalization, including ties,
+are
+\[
+\begin{array}{c|r|r|r}
+ (a,b)&(7,15)&(7,17)&(9,11)\\\hline
+ \text{lists}&1059588&22561158&186282046
+\end{array}
+\]
+No list admits a covering column set. This proves the theorem.
+\end{proof}
+
+\section{Reproducing the results}\label{sec:checks}
+
+\paragraph{The octahedron.}
+In \href{\repo/tree/main/formal}{the Lean project},
+\texttt{Twos.balanced\_without\_rainbow} proves the original
+construction at $d=s(s-1)$ and
+\texttt{TwosEven.admissible\_orders} proves the equivalence in
+Theorem~\ref{thm:twos} for every $n\ge1705$. This includes the
+exclusion for the displayed quotient, the edge recolouring, balance
+and the passage from a copy to the quotient. Independently,
+\texttt{twos\_expand.py} reads the matrix directly from this source,
+tests all $665280$ ordered placements and expands the first example
+in the clique construction on $1585$ vertices. The tests in
+\texttt{even\_smoke.py} expand three more orders with nonconstant
+auxiliary degrees.
+
+\paragraph{Bicliques.}
+The written arguments establish the reductions and the infinite
+ranges. All finite verifiers are supplied with the
+\href{\repo/tree/main/checks}{data and source code}. The following
+table gives the main programs. The repository also contains
+independent checks and detailed commands.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth} >{\raggedright\arraybackslash}p{0.30\linewidth} >{\raggedright\arraybackslash}p{0.35\linewidth}@{}}
+\toprule
+Targets & Finite calculation & Main checks\\\midrule
+$K_{5,5}$, $K_{6,6}$, $K_{7,7}$ &
+Covers and disjoint column sets &
+\texttt{odd5\_check.py}, \texttt{sixes\_check.c}, \texttt{sevens\_check.c}\\\addlinespace
+$K_{8,8}$, $K_{10,10}$ & Counts in the plane and lifts &
+\texttt{planes\_check.py}\\\addlinespace
+$K_{9,9}$ and $K_{3,9}$ & A Latin square in layers &
+\texttt{layers\_check.cpp}\\\addlinespace
+$K_{5,b}$ & 37 starters and 27 grouping estimates &
+\texttt{rectangles\_check.cpp}, \texttt{rectangles\_degrees.cpp}, \texttt{rectangles\_bounds.py}\\\addlinespace
+$6\le a\le b$, $a<b$ & 26 starters and 27 grouping estimates &
+\texttt{wide\_check.cpp}, \texttt{wide\_bounds.py}\\\addlinespace
+$K_{4,b}$ & 57 starters and the two half estimates &
+\texttt{halves\_check.cpp}, \texttt{halves\_bounds.py}\\\addlinespace
+$K_{3,b}$, $K_{2,b}$ & 62 and 92 starters &
+\texttt{tripleside\_check.cpp}, \texttt{twoside\_check.cpp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+We make no claim of formal verification in Lean for the bicliques.
+The 57 even and 22 odd bounds for admissible orders are computed
+by \texttt{even\_all.py} and \texttt{odd\_all.py}. The three additional
+odd bases use \texttt{odd\_bases.cpp}. The finite computations are
+part of the proof where explicitly
+indicated. The counts in Theorems~\ref{thm:three-six}
+and~\ref{thm:two-78} use no computer search.
+
+\paragraph{Credits.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6) was used
+extensively for the research, proof development, computations,
+formalization, writing and separate critical reviews.
+No independent human verification is claimed.
+
+\begingroup\small\raggedright
+
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/811}{Erd\H{o}s problem \#811}, accessed 24 December 2026.
+\bibitem{ET}
+P.~Erd\H{o}s and Zs.~Tuza,
+\href{https://doi.org/10.1016/S0167-5060(08)70377-7}{Rainbow subgraphs in edge-colorings of complete graphs},
+Annals of Discrete Mathematics 55 (1993), 81--88.
+\bibitem{I}
+\sixa, \href{https://zenodo.org/records/25455766}{Sharp thresholds, exact finite-graph certificates, and structural obstructions for Erd\H{o}s problem \#811}, version 1.5.0, December 2026.
+\bibitem{II}
+\sixa, \href{https://github.com/6l5uar/erdos-811/blob/ded387a96ee321762f722434760ebe228e4675a5/paper/erdos811_general_theory.tex}{A general structural theory of Erd\H{o}s problem \#811}, companion paper II, \href{https://zenodo.org/records/25585806}{version 2.0.0}, revision \texttt{ded387a}, 24 December 2026. See the biclique quotient and polygon one-factorization arguments and open problem 1.
+\bibitem{GH}
+S.~Gilboa and D.~Hefetz,
+\href{https://arxiv.org/abs/1507.07381}{On degree anti-Ramsey numbers},
+arXiv:1507.07381 (2015). See the ternary difference construction for properly coloured complete bipartite graphs.
+\bibitem{QC}
+QingCaiA,
+\href{https://github.com/QingCaiA/balanced-rainbow-books/blob/3b2e65e496abbeb6fe98450160615b8290c0079c/PAPER.md}{When the spine costs one path. Completely balanced colourings, rainbow books and the Erd\H{o}s--Tuza problem}, 13 December 2026.
+\bibitem{Dev}
+\sixa, \href{https://github.com/6l5uar/erdos-811/blob/95493cf57d1ae90eb06fe2f342e4ea771bd4512b/research/v2_5/README.md}{Bipartite diagnostics and open targets}, development notes, revision \texttt{95493cf}, 23 December 2026.
+\bibitem{Earlier}
+J.~Lopez, \href{https://github.com/Javilop/erdos-811-balanced-rainbow/blob/32729b2f576212ea1731a9d7a8f3bf5c2b7d4151/paper.pdf}{Rainbow subgraphs in balanced colourings. Density bounds and complete multipartite graphs}, 24 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,65 @@
+name: Bicliques and the octahedron
+'on':
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  article:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    name: Finite exclusions, rational bounds and article
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - name: Install TeX and Poppler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - run: bash checks/build.sh
+      - name: Test the lifted graphs and the grouping estimates
+        run: |
+          set -euo pipefail
+          for script in twos_expand two_78 orders large wide_bounds wide_dual even_all even_dual odd_all odd_dual; do
+            python3 -IB "checks/$script.py"
+          done
+      - name: Check the four small sides and the square cases
+        run: bash checks/core.sh
+      - name: Check three extra odd products
+        env:
+          WIDE_JOBS: "4"
+        run: bash checks/odd.sh
+      - name: Exclude the 26 larger unequal cases
+        env:
+          WIDE_JOBS: "4"
+        run: bash checks/wide.sh
+  formal:
+    name: Octahedron theorem in Lean, axiom checks and fresh replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash formal/ci/install-lean.sh
+      - working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}; $1 == "import" && $2 ~ /^Mathlib\./ {print $2}' *.lean | sort -u)
+          mkdir -p logs
+          lake build 2>&1 | tee logs/build.txt
+          bash check-even.sh
+          python3 -IB even_smoke.py | tee logs/expansions.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: lean-logs
+          path: formal/logs/*.txt
+          if-no-files-found: warn
