@@ -6,7 +6,15 @@
 
 A balanced colouring of a complete graph gives each vertex the same degree in each colour. For a graph with m edges, the question asks whether every such m-colouring on sufficiently many vertices contains a copy using every colour.
 
-## Results
+## Combined results
+
+The [supplement on Latin squares](supplements/latin) proves four additional negative cases with complete Lean proofs, namely K₂,₅, K₃,₃, K₄,₄ and K₂,₉. This settles the remaining square bicliques. Among Kₐ,ₐ with a ≥ 1, exactly K₁,₁ and K₂,₂ have the property.
+
+The combined results leave only **K₂,₄, K₃,₄ and K₄,₅** outside the classification of bicliques given here. The original characterization for all graphs remains open.
+
+[Supplement PDF](supplements/latin/paper.pdf) · [Theorem statements](supplements/latin/formal/Bicliques.lean) · [Reproduction guide](supplements/latin/README.md#reproducing-the-checks)
+
+## Main article
 
 For the following bicliques there are arbitrarily large balanced colourings **avoiding** the requested rainbow copy. We use a ≤ b.
 
@@ -19,7 +27,7 @@ For the following bicliques there are arbitrarily large balanced colourings **av
 
 The proofs include the previously known instances specified in the introduction. For **each** excluded pair, the paper gives examples at every sufficiently large admissible order. An order n = md + 1 is admissible if d is a positive integer and nd is even.
 
-Stars, K₂,₂ and K₂,₃ have the property. Together with those results the table leaves seven pairs outside the classification given here, namely (2,4), (2,5), (2,9), (3,3), (3,4), (4,4) and (4,5). The original characterization problem for general graphs remains open.
+Stars, K₂,₂ and K₂,₃ have the property. The supplement covers four of the seven pairs left by the main article. For K₂,₉ the supplement includes every sufficiently large admissible order. For the other three it gives unbounded progressions of orders.
 
 For the octahedron K₂,₂,₂ we prove in Lean that for n ≥ 1705 a balanced 12-colouring avoiding a rainbow copy exists exactly when n ≡ 1 modulo 24. This completes the equal tripartite family Kₐ,ₐ,ₐ using the earlier results cited in the paper. Only the triangle has the property.
 
@@ -76,7 +84,7 @@ bash check-even.sh
 python3 -IB even_smoke.py
 ```
 
-The formal proof covers the octahedron theorem. The checks include axiom reports, statement tests, deliberate false variants and a fresh kernel replay of TwosEven with its imports. The other results use the mathematical arguments in the paper with finite checks as specified there.
+In the main article the formal proof covers the octahedron theorem. The checks include axiom reports, statement tests, deliberate false variants and a fresh kernel replay of TwosEven with its imports. The other results of the main article use the mathematical arguments in the paper with finite checks as specified there.
 
 ## Authorship and reuse
 

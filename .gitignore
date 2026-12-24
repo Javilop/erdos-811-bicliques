@@ -10,3 +10,5 @@ formal/logs/
 
 .venv/
 *.toc
+supplements/*/formal/.lake/
+supplements/*/formal/logs/

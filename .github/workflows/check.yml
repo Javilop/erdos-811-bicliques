@@ -63,3 +63,49 @@ jobs:
           name: lean-logs
           path: formal/logs/*.txt
           if-no-files-found: warn
+  latin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    name: Latin squares, four finite checks and supplement
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - name: Install TeX and Poppler
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - working-directory: supplements/latin
+        run: |
+          set -euo pipefail
+          bash checks/build.sh
+          for script in checks/*.py; do
+            python3 -IB "$script"
+          done
+  latin_formal:
+    name: Four biclique theorems in Lean, axiom checks and fresh replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: sha256sum --check SHA256SUMS
+      - run: bash formal/ci/install-lean.sh
+      - working-directory: supplements/latin/formal
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 'version 4.36.0'
+          lake exe cache get $(awk '$1 == "public" && $2 == "import" && $3 ~ /^Mathlib\./ {print $3}; $1 == "import" && $2 ~ /^Mathlib\./ {print $2}' *.lean | sort -u)
+          mkdir -p logs
+          lake build 2>&1 | tee logs/build.txt
+          bash check.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: latin-lean-logs
+          path: supplements/latin/formal/logs/*.txt
+          if-no-files-found: warn

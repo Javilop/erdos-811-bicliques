@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Latin squares and four rainbow bicliques},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-811-bicliques}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 811\quad / \quad RAMSEY THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Four biclique obstructions}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo/tree/main/supplements/latin}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{array}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\rb}{\mathrm{rb}}
+\newcommand{\sixa}{\texttt{6l5uar}}
+\newcommand{\noind}{\noindent}
+\setlength{\emergencystretch}{2em}
+\newcommand{\hsec}[1]{\par\medskip\noindent\textbf{#1}\quad}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\begin{document}
+
+{\noindent\LARGE\bfseries\color{ink}Latin squares and four rainbow bicliques\par}
+\smallskip
+{\noindent\large\color{teal}Supplement to \emph{Bicliques in balanced edge colourings}\par}
+\medskip
+{\noindent Javi Lopez\hfill 24 December 2026\par}
+\medskip\hrule
+\begin{abstract}
+We give counterexamples to the balanced rainbow property for
+$K_{2,5}$, $K_{3,3}$, $K_{4,4}$ and $K_{2,9}$. This resolves four
+of the seven pairs left over in the main paper. For the first
+three we use Latin squares of orders $9$, $8$ and $15$ with one
+extra colour. For the last we repair a one-factorization on
+$18$ points to obtain counterexamples at every admissible order
+from $5797$ on. All four constructions and their nonexistence
+claims for rainbow copies are formalized in Lean. We also give
+a necessary condition on a general target, using symmetric Latin
+squares of every smaller order coprime to its number of edges.
+\end{abstract}
+
+\section{Results}
+
+A balanced $m$-colouring of $K_n$ gives each vertex degree
+$d=(n-1)/m$ in each colour. An $m$-edge graph has the
+\emph{balanced rainbow property} if every such colouring, for
+all sufficiently large $n$, contains a copy whose edges have
+distinct colours. Problem~\#811 asks for a characterization
+\cite{Bloom,ET}. We give partial results.
+
+\begin{theorem}\label{thm:main}
+For every positive degree $d$ in the indicated progression there
+is a balanced $m$-colouring of $K_{md+1}$ with no rainbow copy
+of the graph in the first column.
+\[
+\begin{array}{clcc}
+\toprule
+\text{Graph}&\text{Construction}&m&d\\\midrule
+ K_{2,5}&\text{ternary plane}&10&18t+8\\
+ K_{3,3}&\text{binary space}&9&16t+7\\
+ K_{4,4}&\text{three blocks of five}&16&30t+14\\
+ K_{2,9}&\text{one-factorization with odd cycles}&18&2t+322\\
+\bottomrule
+\end{array}
+\qquad (t=0,1,\ldots).
+\]
+\end{theorem}
+
+Each progression is unbounded, so all four graphs fail the
+property. In the last row, the degree sum in each colour forces
+$d$ even because $18d+1$ is odd. Hence the conclusion in that
+row covers all sufficiently large admissible orders. We do not
+claim this stronger statement in the first three rows.
+
+Combined with the main paper~\cite{Main}, the star case and
+the positive cases $K_{2,2}$ and $K_{2,3}$ from~\cite{I}, this
+leaves just
+\[
+           K_{2,4},\qquad K_{3,4},\qquad K_{4,5}
+\]
+outside these results on complete bipartite graphs. In particular,
+among the square bicliques $K_{a,a}$ with $a\ge 1$, precisely
+$a=1,2$ have the property.
+
+\newpage
+\section{A necessary condition using Latin squares}
+
+Let $L$ be a symmetric Latin square of order $r$, with its rows,
+columns and symbols indexed by a set $X$ of cardinality $r$.
+We say that a map $g:V(H)\to X$ \emph{covers} $L$ if
+\[
+   \{ L(g(u),g(v)):uv\in E(H)\}=X.
+\]
+We allow repeated images. In particular the diagonal entries
+of $L$ count.
+
+\begin{theorem}\label{thm:latin}
+Suppose an $m$-edge graph $H$ has the balanced rainbow property.
+For every $1\le r<m$ coprime to $m$ and every symmetric Latin
+square $L$ of order $r$ there is a map from $V(H)$ covering $L$.
+\end{theorem}
+
+\begin{proof}
+Write $s=m-r$. Choose arbitrarily large positive $d$ such that
+\[
+          sd+1=r\ell,\qquad \ell\text{ odd}.
+\]
+If $r$ is odd choose an even solution of $sd\equiv-1\pmod r$,
+which gives odd $\ell$. If $r$ is even then $s$ is invertible
+modulo $2r$, so solve $sd\equiv r-1\pmod{2r}$, giving odd $d$.
+Put $h=d+\ell$. The $rh=md+1$ vertices are $(x,i)$ with
+$x\in X$ and $i$ one of $h$ layer indices.
+
+If $r$ is even, both $r$ and $h$ are even. Factor the complete
+graph on the layer indices into perfect matchings and select $d$
+of them. For each selected pair of layers $i,j$ colour all
+edges $(x,i)(y,j)$ by $L(x,y)$. Each vertex has exactly one
+neighbour of each Latin colour per selected matching. The
+remaining edges split into perfect matchings. Indeed, the
+within-layer cliques $K_r$ supply $r-1$ of them in parallel.
+Each unselected layer matching supplies $r$ via the disjoint
+copies of $K_{r,r}$. Thus the remaining degree is
+$r-1+r(\ell-1)=sd$. Group these matchings into $s$ sets of
+$d$ and use a new colour on each set.
+
+If $r$ is odd, $d$ is even and $h$ is odd. Label the layers by
+$\Z/h$ and identify $X$ with $\Z/r$. Select $d/2$ pairs of
+opposite nonzero layer differences, and use $L$ across the
+selected layer pairs as above. The remaining nonzero differences
+in $(\Z/r)\times(\Z/h)$ come in opposite pairs. Each pair gives
+a spanning $2$-regular graph. The remaining degree is $sd$,
+so taking $d/2$ pairs per new colour finishes the colouring.
+
+A rainbow copy uses all $m$ colours. Each of the $r$ Latin
+colours comes from an edge whose first coordinates give that
+entry of $L$, so projection to the first coordinate covers $L$.
+The balanced rainbow property supplies such a copy for large $d$.
+\end{proof}
+
+\newpage
+\begin{lemma}[One extra colour]\label{lem:extra}
+For $m=r+1$, every symmetric Latin square of order $r$ gives a
+balanced colouring on $md+1$ vertices with the projection property
+above whenever $d=r(2t+1)-1$ and $t\ge0$ is an integer.
+\end{lemma}
+\begin{proof}
+Put $h=d+2t+1$. On $X\times\Z/h$ use $L(x,y)$ on the edge
+$(x,i)(y,j)$ exactly when
+\[
+           (j-i)\bmod h\in\{t+1,\ldots,t+d\}.
+\]
+This interval is invariant under negation and excludes zero.
+Use the extra colour everywhere else. Every Latin colour occurs
+$d$ times at each vertex by the row property, and the extra colour
+occurs $r(2t+1)-1=d$ times. Projection works as before.
+\end{proof}
+
+\section{Two small vector spaces}
+
+\begin{lemma}\label{lem:vector}
+Let $2\le a\le b$ and $ab=p^k+1$, with $p$ prime and $k\ge a$.
+Then for $r=p^k$ the addition table of $\mathbb F_p^k$
+has no $a$ rows and $b$ columns covering all $r$ symbols.
+\end{lemma}
+\begin{proof}
+A nonzero linear functional vanishes on the differences between
+the first row index and all other row indices, since there are
+at most $a-1<k$ such differences. Each column therefore lies in
+one fibre of this functional on the symbols. To cover the $p$
+fibres, each of size $p^{k-1}$, requires at least
+$p\lceil p^{k-1}/a\rceil$ columns. This is at least $b$ by
+$ab=p^k+1$, and is a multiple of $p$ whereas $b$ is not.
+\end{proof}
+
+For $K_{2,5}$ the three fibres of size three need at least
+six columns. For $K_{3,3}$ the two fibres of size four need
+at least four. Lemma~\ref{lem:extra} now gives the first two
+rows of Theorem~\ref{thm:main}. The degree progressions start
+at orders $81$ and $64$ respectively.
+
+\paragraph{Related constructions.}
+Open problem~1 in~\cite{II} specifically asks for $K_{2,5}$
+and square bicliques beginning with $K_{3,3}$. For context see
+the quotient constructions in~\cite{II}, the ternary difference
+argument in~\cite{GH} and the affine constructions in~\cite{QC}.
+The $K_{2,5}$ example with three added leaves in~\cite{QC}
+uses thirteen colours. Our ten-colour example uses the bare
+biclique. The common feature here is the projection onto
+\emph{all} symbols, even when vertices of the same copy project
+to the same index.
+
+\newpage
+
+\section{A Latin square of order fifteen}
+\label{sec:four-four}
+
+\begin{theorem}\label{thm:four-four}
+There is a symmetric Latin square of order $15$ for which
+no four rows and four columns cover all symbols.
+\end{theorem}
+
+\begin{proof}
+Take $L$ on $\mathbb F_3\times\mathbb F_5$. Put $(e_0,e_1,e_2)=(1,0,0)$
+in $\mathbb F_5^3$. For $k=-i-j$ in $\mathbb F_3$, define
+\[
+ L((i,x),(j,y))=\begin{cases}
+ (k,(x+y)/2)&i=j,\\
+ (k,e_k-x-y)&i\ne j.
+ \end{cases}
+\]
+Symmetry is immediate. A fixed row sees each first coordinate
+in one block of five columns and all second coordinates in that
+block, so $L$ is Latin.
+
+Suppose four rows and four columns cover all symbols. Both
+lists must have distinct entries. Let $a_i,b_i$ count their
+first coordinates. The three symbol counts, grouped according to
+first coordinate, are $5,5,6$ in some order. For a primitive cube
+root of unity $\omega$ this gives
+\[
+ \left|\sum_i a_i\omega^i\right|^2
+ \left|\sum_j b_j\omega^j\right|^2
+ =|5+5\omega+6\omega^2|^2=1.
+\]
+Each factor is a nonnegative integer, half the sum of the three
+squared pairwise differences. Thus each list of counts is a
+permutation of $2,1,1$. We may rename the three first coordinates
+simultaneously, carrying the $e_i$ with them, since the first
+symbol coordinate of two different indices is the remaining index.
+
+Call the five symbols with first coordinate $i$ palette $i$ and
+write just their second coordinates. We use a fact in $\mathbb F_5$.
+If $a\pm u,b\pm v,c$ are all distinct, then $2c=a+b$, by summing.
+If $u\ne\pm v$, then $a=b$, since $\pm u\pm v$ run through all
+nonzero elements. If $u=\pm v$, then $a-b=\pm u$, since the
+differences $0,\pm2u$ would give a collision. In all applications
+$u,v$ are nonzero.
+
+\paragraph{The same index is repeated on both sides.}
+Write the row and column coordinates by index as
+\[
+ \begin{array}{c|ccc}
+ &0&1&2\\\hline
+ \text{rows}&x\pm u&p&q\\
+ \text{columns}&y\pm v&r&s
+ \end{array}
+\]
+Palettes $1,2$ each consist of five distinct
+elements. In order they are
+\[
+ \begin{array}{ccc}
+ e_1-x-s\pm u & e_1-y-q\pm v & (p+r)/2\\
+ e_2-x-r\pm u & e_2-y-p\pm v & (q+s)/2 .
+ \end{array}
+\]
+The midpoint identity gives $x+y+p+q+r+s=2e_1=2e_2$.
+In particular $e_0\ne e_1$.
+Palette $0$ has four entries $M\pm u/2\pm v/2$, with independent
+signs and $M=(x+y)/2$, and the two entries
+$e_0-p-s,e_0-q-r$. The latter two have sum
+$2M+2(e_0-e_1)\ne2M$.
+
+If $u=\pm v$, the four entries cover precisely $M,M\pm u$,
+so the other two must have sum $2M$. If $u\ne\pm v$, the two
+centres in each displayed row coincide. This gives
+$p+s=q+r$. The last two entries of palette $0$ are therefore
+equal and must both be the missing element $M$.
+Either case contradicts their sum.
+
+\newpage
+\paragraph{Different indices are repeated.}
+Write the lists as
+\[
+ \begin{array}{c|ccc}
+ &0&1&2\\\hline
+ \text{rows}&x\pm u&p&q\\
+ \text{columns}&r&y\pm v&s .
+ \end{array}
+\]
+Palettes $0,1$ are complete lists of the form
+$a_i\pm u_i,b_i\pm v_i,c_i$, with
+\[
+ \begin{array}{c|ccccc}
+ i&a_i&u_i&b_i&v_i&c_i\\\hline
+ 0&(x+r)/2&u/2&e_0-q-y&v&e_0-p-s\\
+ 1&(p+y)/2&v/2&e_1-x-s&u&e_1-q-r
+ \end{array}
+\]
+Palette $2$ consists of $M\pm u\pm v$, $C$ and $D$, where
+\[
+ M=e_2-x-y,\qquad C=(q+s)/2,\qquad D=e_2-p-r.
+\]
+Substituting the two equations $2c_i=a_i+b_i$ and putting
+$R=D-M$ gives
+\[
+ a_0-b_0=R+e_0-e_1,\quad a_1-b_1=R+e_1-e_0,\quad
+ C-M=(e_0+e_1)/2-e_2.
+\]
+In particular $C\ne M$ since exactly one $e_i$ is $1$.
+
+If $u=\pm v$, then $u_i\ne\pm v_i$ for both $i$. Thus
+$a_0=b_0$ and $a_1=b_1$, giving $R=0$. Now $D=M$ is already
+among the three distinct values of $M\pm u\pm v$, so palette
+$2$ is incomplete. If $u\ne\pm v$, then $u_i=\pm v_i$ for
+both $i$. Hence $a_0-b_0=\pm v$ and $a_1-b_1=\pm u$.
+Their sum $2R$ is nonzero. Neither $C$ nor $D$ supplies the
+missing $M$ in palette $2$, again a contradiction.
+
+\end{proof}
+By Lemma~\ref{lem:extra} this proves the third row of
+Theorem~\ref{thm:main}.
+
+\paragraph{A separate finite proof.}
+Here is the reduction used for the Lean proof. In a covering
+each side meets all three blocks, as follows also by checking the
+$3^8$ possible index lists for at least five occurrences of each
+symbol index. Choose one row in each block. Add $t_i$ to the
+second coordinates of rows of block $i$ to set the three chosen
+coordinates to zero. Write $T=t_0+t_1+t_2$ in $\mathbb F_5$.
+If we add $t_j+T$ to the columns of block $j$, the second
+coordinates of the symbols of block $k$ increase by
+$t_k+3T$ in both branches of the formula. Thus coverage is
+preserved. We need only test an arbitrary fourth row, one column
+in each block and an arbitrary fourth column, a total of
+$15\cdot5^3\cdot15=28\,125$ arrays. In each array the union
+of the sixteen one-bit masks is strictly less than $2^{15}-1$.
+The formal proof checks this inequality in the kernel.
+
+
+\newpage
+\section{An eighteen-point one-factorization}
+
+The earlier odd-cycle test for two rows in~\cite{Main} did not
+settle width nine. We give an explicit square passing the test.
+In this section the extra symbol $\star$ is \emph{in} the square,
+on the diagonal. Every other symbol is called ordinary.
+
+\begin{lemma}\label{cor:two-nine}
+There is a symmetric Latin square $L$ of order $18$ with
+constant diagonal $\star$ for which no two rows and nine columns
+cover all seventeen ordinary symbols.
+\end{lemma}
+\begin{proof}
+Here is a one-factorization on $0,\ldots,17$ with labels $0,\ldots,16$.
+Write $P$ for addition of $3$ cyclically within each half
+$0,\ldots,8$ and $9,\ldots,17$, and put $Q=(11\ 12\ 13)(14\ 15\ 16)$.
+Extend the following six rows by $L(Px,Py)=Q(L(x,y))$, with the
+diagonal dash $\star$ fixed by $Q$. Columns are in increasing order.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{r|*{18}{r}}
+ 0&-&0&14&11&16&4&13&12&2&15&9&5&10&6&1&7&3&8\\
+ 1&0&-&1&13&14&11&15&16&3&5&12&10&4&7&9&8&2&6\\
+ 2&14&1&-&2&3&16&4&13&15&6&5&7&0&10&12&9&8&11\\
+ 9&15&5&6&7&8&9&10&4&0&-&11&2&13&14&16&12&1&3\\
+10&9&12&5&3&2&8&6&7&10&11&-&13&1&15&0&16&14&4\\
+11&5&10&7&8&6&12&1&9&11&2&13&-&3&4&14&15&0&16
+\end{array}
+\]
+One can check that the matrix is symmetric and every row lists each
+symbol once. For $x<y$ put $c=L(x,y)$. On the sixteen symbols
+other than $c,\star$, follow the permutation
+\[
+             L(x,z)\longmapsto L(y,z)\qquad (z\ne x,y).
+\]
+Its shortest odd cycle has length $3$, $5$ or $7$ for
+$114$, $27$ or $12$ choices of $\{x,y\}$, respectively. These
+counts exhaust the $153$ pairs. To reproduce them, start at
+the smallest unused symbol, follow the arrows to its return,
+remove this cycle and repeat until no symbols remain. The file
+\texttt{two\_nine.py} checks every pair, and \texttt{Parts.lean}
+checks the resulting partitions directly.
+
+Let $D$ be one of the odd cycles. Partition the ordinary symbols
+into $\{c\}$, $D$ and the remaining symbols. Each class has odd
+size. Assign $\star$ to the class of $c$ without counting it as
+ordinary. Each column has its two entries in the same class,
+including the columns $x,y$. A class of $u$ ordinary symbols
+requires at least $(u+1)/2$ columns for coverage. In total this
+requires $(17+3)/2=10$ columns. Repetition of a row or column
+cannot help.
+\end{proof}
+
+\newpage
+\subsection{The construction at all large admissible orders}
+
+Take an even $d\ge322$. Designate index $17$ as the hub $h$.
+For each index $x\ne h$ make a group $V_x$ of $d$ vertices.
+The hub group $V_h$ has $d+1$ vertices. Initially an edge
+between groups $V_x,V_y$ has colour $L(x,y)$, with the same
+rule inside a group. We even set the diagonal colour of the
+array on vertices to $\star$, ignoring it in degrees.
+
+Put $s=\lfloor(d+1)/17\rfloor$. We have $s\ge19$,
+$17s\le d+1$ and
+\[
+               d\le 17s+15\le s(s-1).
+\]
+Choose disjoint $s$-element sets $S_x\subset V_h$ for the
+seventeen indices $x\ne h$. On each $S_x$ choose any simple
+graph with $d/2$ edges. Index the vertices of $V_x$ by the
+$d$ orientations of these edges, using both directions of each.
+
+\begin{itemize}
+\item For the vertex of $V_x$ indexed by $(u,v)$, change its
+edge to $u$ from $L(x,h)$ to $\star$.
+\item On the chosen graph in $S_x$ change each edge from
+$\star$ to $L(x,h)$.
+\end{itemize}
+
+Initially a vertex outside the hub has $d-1$ edges of colour
+$\star$, $d+1$ of colour $L(x,h)$ and $d$ of each other colour.
+The first change corrects this. A hub vertex starts balanced.
+If it has degree $k$ in the chosen graph in $S_x$, it loses $k$
+edges of colour $L(x,h)$ to $\star$ and gains $k$ from $\star$.
+Thus every vertex ends balanced.
+
+\subsection{Why the repair preserves the obstruction}
+
+Suppose a two-by-nine array of vertices has eighteen distinct
+edge colours. In particular it uses $\star$ exactly once.
+Project each vertex to its group index. At a fixed vertex, the
+edges to any single group have at most one ordinary colour.
+Indeed, vertex sets $S_x$ are disjoint, and the only ordinary
+edges within one group occur inside the chosen hub graphs.
+Consequently the two row projections are distinct, by looking
+in a column away from the $\star$ entry. The nine column
+projections are distinct as well, by using the row away from
+that entry.
+
+We claim that the projected rectangle of $L$ contains every
+ordinary colour. The only possible loss occurs if an actual edge
+$uv$ inside $V_h$ has colour $L(x,h)$ from the chosen graph in
+$S_x$. Consider the unique $\star$ entry.
+
+\begin{itemize}
+\item If it shares an endpoint with $uv$, its other endpoint
+is outside the hub by distinctness of the projections on that
+side. The only external edges changed to $\star$ at this endpoint
+run to $V_x$. Its projection therefore restores $L(x,h)$.
+\item Otherwise both endpoints of the $\star$ edge are outside
+the hub, by the same distinctness. They project to one common
+index $y$, since a $\star$ edge outside the hub is internal to
+a group. In the two opposite corners between these endpoints
+and $u,v$, both colours must then be $L(y,h)$, as neither is
+$\star$. This contradicts distinctness.
+\end{itemize}
+
+The claim contradicts Lemma~\ref{cor:two-nine}. This proves
+the last row of Theorem~\ref{thm:main}.
+
+\newpage
+\section{Verification and scope}
+
+\href{\repo/tree/main/supplements/latin/formal}{The formal sources}
+use Lean 4.36.0 and Mathlib. The entry points of Theorem~\ref{thm:main}
+are in the namespace \texttt{Bicliques}.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph & Declaration & Scope in Lean\\\midrule
+$K_{2,5}$ & \texttt{two\_five} & $d\equiv8\pmod{18}$\\
+$K_{3,3}$ & \texttt{three\_three} & $d\equiv7\pmod{16}$\\
+$K_{4,4}$ & \texttt{four\_four} & $d\equiv14\pmod{30}$\\
+$K_{2,9}$ & \texttt{two\_nine} & $n\ge5797$, iff $n\equiv1\pmod{36}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last equivalence concerns the existence of the stated
+avoiding colouring. In each case the formal assertion allows
+arbitrary lists of vertices on the two sides. In particular it
+implies the assertion for disjoint lists of distinct vertices.
+
+The theorem \texttt{Latin.Square.projection} proves the
+projection in Lemma~\ref{lem:extra} for arbitrary endpoint maps.
+The general coprime extension in Theorem~\ref{thm:latin} and the
+general vector-space argument in Lemma~\ref{lem:vector} are
+proved here on paper. The four graph conclusions have complete
+Lean proofs. The algebraic proof in Section~\ref{sec:four-four}
+and the formal finite reduction there are two different proofs.
+The \href{\repo/tree/main/supplements/latin/checks}{check programs}
+also enumerate the small rectangles and verify the
+eighteen-point square from the six displayed rows.
+
+\paragraph{Credits.}
+Javi Lopez directed the project. OpenAI Codex (GPT-6) was used
+extensively for the research, proof development, computations,
+formalization, writing and separate critical reviews.
+No independent human verification is claimed.
+
+\begingroup\small\raggedright
+
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{Bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/811}{Erd\H{o}s problem \#811}, accessed 24 December 2026.
+\bibitem{ET}
+P.~Erd\H{o}s and Zs.~Tuza,
+\href{https://doi.org/10.1016/S0167-5060(08)70377-7}{Rainbow subgraphs in edge-colorings of complete graphs},
+Annals of Discrete Mathematics 55 (1993), 81--88.
+\bibitem{I}
+\sixa, \href{https://zenodo.org/records/25455766}{Sharp thresholds, exact finite-graph certificates, and structural obstructions for Erd\H{o}s problem \#811}, version 1.5.0, December 2026.
+\bibitem{II}
+\sixa, \href{https://github.com/6l5uar/erdos-811/blob/ded387a96ee321762f722434760ebe228e4675a5/paper/erdos811_general_theory.tex}{A general structural theory of Erd\H{o}s problem \#811}, companion paper II, \href{https://zenodo.org/records/25585806}{version 2.0.0}, revision \texttt{ded387a}, 24 December 2026. See the biclique quotient and polygon one-factorization arguments and open problem 1.
+\bibitem{GH}
+S.~Gilboa and D.~Hefetz,
+\href{https://arxiv.org/abs/1507.07381}{On degree anti-Ramsey numbers},
+arXiv:1507.07381 (2015). See the ternary difference construction for properly coloured complete bipartite graphs.
+\bibitem{QC}
+QingCaiA,
+\href{https://github.com/QingCaiA/balanced-rainbow-books/blob/3b2e65e496abbeb6fe98450160615b8290c0079c/PAPER.md}{When the spine costs one path. Completely balanced colourings, rainbow books and the Erd\H{o}s--Tuza problem}, 13 December 2026.
+\bibitem{Main} J.~Lopez,
+\href{\repo/blob/9aa4d714404fd5266a6a48c9b65635e3ba013603/paper.pdf}{Bicliques in balanced edge colourings. Sparse examples and the last equal tripartite case}, 24 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
